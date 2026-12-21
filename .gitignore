@@ -1,8 +1,12 @@
-# 仅保留示例早报用于仓库展示，每日新生成的早报默认不上传
+# 仅保留 1 份示例早报与 1 份示例周报用于仓库展示，每日/每周新增文件默认不上传
 news/*.htm
 !news/AI早报-20261124.htm
 
-# Python & OS
+weekly/*.htm
+!weekly/AI周报-2026W51.htm
+
+# 本地原始 JSON 缓存与环境文件
+data/
 __pycache__/
 *.pyc
 .DS_Store

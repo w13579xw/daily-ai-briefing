@@ -10,15 +10,35 @@
 
 ```text
 .
+├── index.htm                   # 总体情报看板入口（全局实时搜索、按期归档与周报导航）
 ├── code/
-│   ├── SKILL.md               # AI 早报生成规范与 Agent Skill 定义
-│   ├── template.htm           # 简约浅色卡片风单文件 HTML 模板
-│   └── generate_briefing.py   # 将结构化 JSON 渲染为早报 HTML 的脚本
+│   ├── SKILL.md                # AI 早报生成规范与 Agent Skill 定义
+│   ├── template.htm            # 每日早报单文件 HTML 模板
+│   ├── generate_briefing.py    # 每日早报渲染脚本（渲染后自动刷新 index.htm）
+│   ├── fetch_fallback.py       # 零 Token 兜底抓取脚本（AI 额度用完时纯 Python 免费爬取）
+│   ├── weekly_template.htm     # 每周一热点周报模板
+│   ├── generate_weekly.py      # 每周热点周报聚合与生成脚本
+│   └── build_dashboard.py      # 总体看板 index.htm 索引与构建脚本
 ├── news/
-│   └── AI早报-20261124.htm    # 示例早报（仅上传 1 天用于展示，每日新增早报已通过 .gitignore 忽略）
+│   └── AI早报-20261124.htm     # 示例早报（仅上传 1 天用于展示）
+├── weekly/
+│   └── AI周报-2026W51.htm      # 示例周报（仅上传 1 期用于展示）
 ├── .gitignore
 ├── README.md
 └── README_EN.md
+```
+
+## 零 Token 兜底 / 周报 / 看板命令
+
+```bash
+# 当天 AI Token 用完时，零 Token 兜底自动补齐当日早报并刷新总看板
+python code/fetch_fallback.py --if-missing
+
+# 汇总上一周热点生成周报（每周一自动执行）
+python code/generate_weekly.py --top 8
+
+# 重新扫描 news/ 与 weekly/ 刷新总体看板 index.htm
+python code/build_dashboard.py
 ```
 
 ## 特性

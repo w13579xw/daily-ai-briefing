@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI周报 - 2026W51</title>
+  <style>
+    :root {
+      --bg: #f5f4fb;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-subtle: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: rgba(148, 163, 184, 0.24);
+      --accent: #6d28d9;
+      --accent-soft: #f5f3ff;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 28px rgba(109, 40, 217, 0.09);
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+        "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 75% 42% at 15% -5%, rgba(124, 58, 237, 0.16), transparent 60%),
+        radial-gradient(ellipse 65% 40% at 88% 0%, rgba(245, 158, 11, 0.13), transparent 58%),
+        radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 22px 22px;
+      color: var(--text-primary);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      padding: 18px 20px 40px;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1240px; margin: 0 auto; }
+
+    .header-card {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 18px;
+      padding: 18px 24px 16px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+      margin-bottom: 18px;
+    }
+
+    .header-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3.5px;
+      background: linear-gradient(90deg, #7c3aed, #ec4899, #f59e0b, #7c3aed);
+      background-size: 220% 100%;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .week-badge {
+      display: inline-flex;
+      align-items: center;
+      background: linear-gradient(135deg, #6d28d9, #9333ea);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .range-badge {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 3px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(109, 40, 217, 0.2);
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .back-btn:hover { background: #ede9fe; }
+
+    .summary-lead {
+      font-size: 13.8px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .section-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 18px 0 12px;
+    }
+
+    .section-title-wrap { display: flex; align-items: center; gap: 8px; }
+
+    .section-accent-bar {
+      width: 4px;
+      height: 16px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #7c3aed, #f59e0b);
+    }
+
+    .section-bar h2 { font-size: 16.5px; font-weight: 700; }
+
+    .weekly-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(124, 58, 237, 0.42);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .meta-left { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    .rank-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .date-tag { font-size: 11.5px; color: var(--text-muted); }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.42;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 12px;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.35);
+      margin-top: auto;
+    }
+
+    .link-group { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .link-btn {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      text-decoration: none;
+      padding: 4px 11px;
+      border-radius: 7px;
+    }
+
+    .link-btn:hover { background: #ede9fe; }
+
+    .resource-btn {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      padding: 3.5px 9px;
+      border-radius: 7px;
+    }
+
+    .resource-btn:hover { color: var(--text-primary); background: #f1f5f9; }
+
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 760px) {
+      .weekly-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-card">
+      <div class="header-top">
+        <div class="brand-row">
+          <span class="week-badge">每周一热点复盘</span>
+          <h1>AI 周报 · 2026W51</h1>
+          <span class="range-badge">2026-12-11 ~ 2026-12-20</span>
+        </div>
+        <a class="back-btn" href="../index.htm">← 返回总看板</a>
+      </div>
+      <p class="summary-lead">汇总 2026-12-11 ~ 2026-12-20 期间 7 期早报，精选热度与技术含金量最高的 8 条核心动态与开源项目。</p>
+    </header>
+
+    <div class="section-bar">
+      <div class="section-title-wrap">
+        <span class="section-accent-bar" aria-hidden="true"></span>
+        <h2>本周最热精选 TOP 8</h2>
+      </div>
+    </div>
+
+    <main class="weekly-grid">
+            <article class="card">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="rank-badge">TOP 1</span>
+            <span class="tag">新智元</span>
+          </div>
+          <span class="date-tag">2026-12-16</span>
+        </div>
+        <h3 class="card-title">OpenAI Skydive刚发就被逆向！GitHub光速6.3k星</h3>
+        <p class="card-desc">OpenAI 实时电脑操作智能体 Skydive 发布不到 24 小时即被海外开发者逆向复现：有人利用 Skydive 自身在 30 分钟内搓出开源平替 Freefall，另有多款跨平台开源复刻 Opensky 迅速蹿红 GitHub。</p>
+        <div class="card-footer">
+          <div class="link-group">
+            <a class="link-btn" href="https://www.qbitai.com/2026/12/517519.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+          <a class="resource-btn" href="../news/AI早报-20261216.htm">查看当日早报</a>
+          <a class="resource-btn" href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener noreferrer">Freefall GitHub ↗</a>
+          <a class="resource-btn" href="https://github.com/saadkamal/opensky" target="_blank" rel="noopener noreferrer">Opensky GitHub ↗</a>
+          <a class="resource-btn" href="https://saadkamal.github.io/opensky/inside-opensky/" target="_blank" rel="noopener noreferrer">技术解析 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="rank-badge">TOP 2</span>
+            <span class="tag">新智元</span>
+          </div>
+          <span class="date-tag">2026-12-14</span>
+        </div>
+        <h3 class="card-title">震撼，OpenAI扩展黎曼猜想验证全通过！Claude 23分钟验完</h3>
+        <p class="card-desc">MIT 数论学者 Andrew Sutherland 借助 Claude Code 独立校验 OpenAI 发布的 Lean 形式化证明：扩展黎曼猜想全部通过、abc 猜想 4 项挑战过 3 项、141 万行代码的 Schanuel 猜想通过已完成的 9 项检验；滑铁卢大学学者亦同步跑通扩展黎曼内核验证。</p>
+        <div class="card-footer">
+          <div class="link-group">
+            <a class="link-btn" href="https://www.aiera.com.cn/asi-post.html?id=127966" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+          <a class="resource-btn" href="../news/AI早报-20261214.htm">查看当日早报</a>
+          <a class="resource-btn" href="https://math.mit.edu/~drew/erh/" target="_blank" rel="noopener noreferrer">MIT 验证主页 ↗</a>
+          <a class="resource-btn" href="https://github.com/openai/math" target="_blank" rel="noopener noreferrer">OpenAI 数学仓库 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="rank-badge">TOP 3</span>
+            <span class="tag">新智元</span>
+          </div>
+          <span class="date-tag">2026-12-13</span>
+        </div>
+        <h3 class="card-title">AI自己训模型、造Harness，20代进化后反超GPT和Claude！超进化发布首个工业级自进化研究系统</h3>
+        <p class="card-desc">前上海 AI Lab 大模型中心负责人陈恺创办的超进化智能（Hypervolve）发布工业级自进化研究系统 Hypervolve 与元研究递归自我改进范式 M-RSI，并开源评测基准 RSI-Compass；投入约 1,400 GPU 小时自主研发出 4B 多模态决策模型 Samara-4B，并将深检索推理成本降低 93.4%。</p>
+        <div class="card-footer">
+          <div class="link-group">
+            <a class="link-btn" href="https://www.sohu.com/a/1114256514_129720" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+          <a class="resource-btn" href="../news/AI早报-20261213.htm">查看当日早报</a>
+          <a class="resource-btn" href="https://hypervolve.ai/" target="_blank" rel="noopener noreferrer">Hypervolve 官网 ↗</a>
+          <a class="resource-btn" href="https://github.com/hypervolve-ai/rsi-compass" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+          <a class="resource-btn" href="https://huggingface.co/datasets/hypervolve-ai/rsi-compass-assets" target="_blank" rel="noopener noreferrer">Hugging Face 资产 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="rank-badge">TOP 4</span>
+            <span class="tag">新智元</span>
+          </div>
+          <span class="date-tag">2026-12-11</span>
+        </div>
+        <h3 class="card-title">今天，Claude王牌新功能全面开放了！OpenAI反手狙击</h3>
+        <p class="card-desc">Anthropic 宣布主动式智能体 Claude Duet 结束预览，面向 153 个国家和地区及 Mac 桌面端全面开放，可在云端独立电脑中主动盯盘消息并调用本地/云端 Claude Code；44 分钟后 OpenAI 亮出 ChatGPT dot 反击，打通与开源 Codex 的双向调用、配备专属邮箱并内测自动外呼电话。</p>
+        <div class="card-footer">
+          <div class="link-group">
+            <a class="link-btn" href="https://www.aiera.com.cn/asi-post.html?id=127607" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+          <a class="resource-btn" href="../news/AI早报-20261211.htm">查看当日早报</a>
+          <a class="resource-btn" href="https://claude.com/resources/articles/claude-duet-waitlist-lifted" target="_blank" rel="noopener noreferrer">Claude Duet 公告 ↗</a>
+          <a class="resource-btn" href="https://claude.com/product/claude-duet" target="_blank" rel="noopener noreferrer">Claude Duet 主页 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="rank-badge">TOP 5</span>
+            <span class="tag">新智元</span>
+          </div>
+          <span class="date-tag">2026-12-11</span>
+        </div>
+        <h3 class="card-title">谷歌新版AlphaFold模型发布，但和DeepMind还是各玩各玩的</h3>
+        <p class="card-desc">Google 同日推出录音文件转写模型 Gemini Transcribe 1、实时转录模型 Gemini Transcribe Live 1（已接管 YouTube 自动字幕生成）以及 DeepMind 分子生物学模型 AlphaFold Kinome（释放超 1.5 亿条激酶磷酸化预测），从多模态语音生产力到生命科学多线齐发。</p>
+        <div class="card-footer">
+          <div class="link-group">
+            <a class="link-btn" href="https://www.qbitai.com/2026/12/516661.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+          <a class="resource-btn" href="../news/AI早报-20261211.htm">查看当日早报</a>
+          <a class="resource-btn" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/" target="_blank" rel="noopener noreferrer">Google 语音博客 ↗</a>
+          <a class="resource-btn" href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/" target="_blank" rel="noopener noreferrer">DeepMind 博客 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="rank-badge">TOP 6</span>
+            <span class="tag">新智元</span>
+          </div>
+          <span class="date-tag">2026-12-20</span>
+        </div>
+        <h3 class="card-title">华为盘古重写三大核心算子！昇腾上最高加速3.5倍，全开源了！</h3>
+        <p class="card-desc">华为盘古团队继开源 505B openPangu 2.0 Pro 昇腾 950 训推系统后，再开源升级版算子库 openPangu-op，在昇腾生态全面重写 Indexer、SFA 与 mHC 三大核心算子，在 Atlas A3 实现 2–3.5 倍加速，在昇腾 950 上 mHC 加速达 3.34 倍。</p>
+        <div class="card-footer">
+          <div class="link-group">
+            <a class="link-btn" href="https://www.qbitai.com/2026/12/518186.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+          <a class="resource-btn" href="../news/AI早报-20261220.htm">查看当日早报</a>
+          <a class="resource-btn" href="https://mp.weixin.qq.com/s/5CPaOPHRuaqdkpkhFzMSIQ" target="_blank" rel="noopener noreferrer">盘古官微原文 ↗</a>
+          <a class="resource-btn" href="https://atomgit.com/openpangu/openPangu-op" target="_blank" rel="noopener noreferrer">AtomGit 仓库 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="rank-badge">TOP 7</span>
+            <span class="tag">新智元</span>
+          </div>
+          <span class="date-tag">2026-12-20</span>
+        </div>
+        <h3 class="card-title">论文被引超10万次！普林斯顿教授刘壮开源10年顶会写作心得</h3>
+        <p class="card-desc">DenseNet 与 ConvNeXt 一作、普林斯顿大学助理教授刘壮在 GitHub 开源实验室内部沉淀的论文写作与配图两大指南（含中英文版），细化到叙事结构、图表规范与禁用 AI 风格破折号，明确表示同时面向人类研究者与科研 Agent 开放。</p>
+        <div class="card-footer">
+          <div class="link-group">
+            <a class="link-btn" href="https://www.qbitai.com/2026/12/518022.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+          <a class="resource-btn" href="../news/AI早报-20261220.htm">查看当日早报</a>
+          <a class="resource-btn" href="https://github.com/zlab-princeton-internal/writing-guide" target="_blank" rel="noopener noreferrer">写作指南仓库 ↗</a>
+          <a class="resource-btn" href="https://github.com/zlab-princeton-internal/figure-guide" target="_blank" rel="noopener noreferrer">配图指南仓库 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="rank-badge">TOP 8</span>
+            <span class="tag">新智元</span>
+          </div>
+          <span class="date-tag">2026-12-19</span>
+        </div>
+        <h3 class="card-title">单卡就能跑！Meta开源30B新模型，编程跑分追平2.8T Kimi</h3>
+        <p class="card-desc">Meta 以 Apache 2.0 协议开源约 29.6B 参数稠密多模态模型 Muse Glimmer 1.5 及本地推理框架 muse-inference（集成 DFlash-2 2.8B 推测解码），支持最高 1M 上下文并在单张消费级显卡/Mac 本地运行；DeepSWE v1.1 飙升至 74.1%，FrontierCode-AA 2.0 达 26.2% 追平 2.8T Kimi K3.1 Pro。</p>
+        <div class="card-footer">
+          <div class="link-group">
+            <a class="link-btn" href="https://www.sohu.com/a/1117125383_129720" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+          <a class="resource-btn" href="../news/AI早报-20261219.htm">查看当日早报</a>
+          <a class="resource-btn" href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B" target="_blank" rel="noopener noreferrer">Hugging Face 权重 ↗</a>
+          <a class="resource-btn" href="https://github.com/meta-models/muse-inference" target="_blank" rel="noopener noreferrer">GitHub 推理引擎 ↗</a>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      AI 周报 · 2026W51 · 收录自 7 期每日早报
+    </footer>
+  </div>
+</body>
+</html>

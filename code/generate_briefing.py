@@ -269,6 +269,12 @@ def main() -> None:
     )
     render_briefing(data, args.template, output_path)
     print(f"已生成早报: {output_path}")
+    try:
+        from build_dashboard import build_dashboard
+        dash = build_dashboard(Path(__file__).resolve().parent.parent)
+        print(f"已同步刷新总看板: {dash}")
+    except Exception as exc:
+        print(f"[warn] 刷新总看板失败: {exc}")
 
 
 if __name__ == "__main__":
