@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI早报 - 2026年12月15日</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-subtle: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: rgba(148, 163, 184, 0.24);
+      --border-hover: rgba(99, 102, 241, 0.42);
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+        "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 75% 42% at 15% -5%, rgba(99, 102, 241, 0.14), transparent 60%),
+        radial-gradient(ellipse 65% 40% at 88% 0%, rgba(14, 165, 233, 0.13), transparent 58%),
+        radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 22px 22px;
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding: 18px 20px 36px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* 炫酷毛玻璃顶部概览条 */
+    .header-card {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 18px;
+      padding: 16px 22px 14px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      margin-bottom: 16px;
+    }
+
+    .header-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #4f46e5, #06b6d4, #10b981, #f97316, #4f46e5);
+      background-size: 220% 100%;
+      animation: gradientFlow 8s linear infinite;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 220% 50%; }
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-pulse {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.16);
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.16); }
+      50% { box-shadow: 0 0 0 7px rgba(6, 182, 212, 0.12); }
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .date-badge {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(241, 245, 249, 0.9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 3px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .overview-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stat-pill {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: rgba(248, 250, 252, 0.95);
+      border: 1px solid var(--border);
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .stat-pill strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .summary-lead {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* 分区标题栏 */
+    .section-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0 10px;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-accent-bar {
+      width: 4px;
+      height: 16px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #4f46e5, #06b6d4);
+    }
+
+    .section-bar h2 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+    }
+
+    /* ===== 上方板块：三行横向科研公众号滑动轨道 ===== */
+    .media-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .media-row {
+      display: grid;
+      grid-template-columns: 144px minmax(0, 1fr);
+      gap: 12px;
+      align-items: stretch;
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .media-brand {
+      border-radius: 12px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 7px;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .media-brand::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.24), transparent 60%);
+      pointer-events: none;
+    }
+
+    .brand-xzy {
+      background: linear-gradient(145deg, #4338ca 0%, #6366f1 55%, #3b82f6 100%);
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.24);
+    }
+
+    .brand-qbit {
+      background: linear-gradient(145deg, #047857 0%, #10b981 55%, #06b6d4 100%);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.24);
+    }
+
+    .brand-jqzx {
+      background: linear-gradient(145deg, #c2410c 0%, #ea580c 55%, #e11d48 100%);
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.24);
+    }
+
+    .media-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .media-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .media-sub {
+      font-size: 11px;
+      opacity: 0.85;
+      font-weight: 500;
+    }
+
+    .media-count {
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* 横向滑动栏容器 */
+    .media-track-wrap {
+      position: relative;
+      min-width: 0;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .media-cards {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scroll-snap-type: x proximity;
+      padding: 2px 2px 6px;
+      width: 100%;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+    }
+
+    .media-cards::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    .media-cards::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .media-cards::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.42);
+      border-radius: 999px;
+    }
+
+    .media-cards::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.65);
+    }
+
+    .scroll-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text-primary);
+      font-size: 16px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+      transition: opacity 0.16s ease, transform 0.16s ease, background 0.16s ease;
+    }
+
+    .scroll-arrow:hover {
+      background: #ffffff;
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .scroll-arrow.left { left: -6px; }
+    .scroll-arrow.right { right: -6px; }
+    .scroll-arrow.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .wechat-card {
+      flex: 0 0 342px;
+      max-width: 342px;
+      scroll-snap-align: start;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .wechat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .row-xzy .wechat-card:hover { border-color: rgba(99, 102, 241, 0.5); }
+    .row-qbit .wechat-card:hover { border-color: rgba(16, 185, 129, 0.5); }
+    .row-jqzx .wechat-card:hover { border-color: rgba(234, 88, 12, 0.5); }
+
+    .wechat-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .time-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 1.5px 8px;
+      border-radius: var(--radius-pill);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wechat-title {
+      font-size: 13.8px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .wechat-summary {
+      font-size: 12.2px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 10px;
+      flex: 1;
+    }
+
+    /* ===== 下方板块：前沿动态与 GitHub 热门 ===== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .cards-grid.has-featured .card:first-child:not(.hidden) {
+      grid-column: span 2;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-hover);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .meta-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .index-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .tag-industry { background: #eff6ff; color: #1d4ed8; }
+    .tag-model { background: #f0fdf4; color: #15803d; }
+    .tag-research { background: #f5f3ff; color: #6d28d9; }
+    .tag-github { background: #fff7ed; color: #c2410c; }
+    .tag-tool { background: #ecfeff; color: #0e7490; }
+
+    .source-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 45%;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .inline-label {
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-right: 4px;
+    }
+
+    .value-box {
+      background: linear-gradient(90deg, rgba(239, 246, 255, 0.85), rgba(248, 250, 252, 0.85));
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 8px 11px;
+    }
+
+    .value-box .inline-label {
+      color: #1d4ed8;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 9px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.32);
+      margin-top: auto;
+    }
+
+    .link-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .link-btn:hover {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .wx-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.8px;
+      font-weight: 600;
+      color: #047857;
+      text-decoration: none;
+      padding: 3.5px 9px;
+      border-radius: 7px;
+      background: #ecfdf5;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .wx-btn:hover {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .resource-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 3.5px 8.5px;
+      border-radius: 7px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .resource-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+      background: #f1f5f9;
+    }
+
+    .link-domain {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 60%;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 760px) {
+      body { padding: 14px 12px 28px; }
+      .media-row {
+        grid-template-columns: 1fr;
+      }
+      .media-brand {
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+        padding: 10px 14px;
+      }
+      .media-count {
+        margin-left: auto;
+      }
+      .wechat-card {
+        flex: 0 0 84%;
+        max-width: 84%;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .cards-grid.has-featured .card:first-child:not(.hidden) {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-card">
+      <div class="header-top">
+        <div class="brand-row">
+          <span class="brand-pulse" aria-hidden="true"></span>
+          <h1>AI 早报</h1>
+          <span class="date-badge">2026年12月15日 · 星期二</span>
+        </div>
+        <div class="overview-stats">
+          <span class="stat-pill">科研公众号 <strong>35</strong></span>
+          <span class="stat-pill">前沿 &amp; GitHub <strong>5</strong></span>
+          <span class="stat-pill">每日 08:30 自动更新</span>
+        </div>
+      </div>
+      <p class="summary-lead">今日 AI 主线聚焦「交互入口统一、非生成式决策算力与智能体工程防线」：OpenAI 将 ChatGPT 的 Chat 与 Work 合二为一并打通 Codex 共享额度，Google 同步推出免费个人版 Gemini Agent、毫秒级多模态打分模型 Gemini Decision 2 及分轨音乐模型 Lyria 4；Anthropic 首份月度经济指数显示高 AI 暴露行业生产率增速高出 6 个百分点，而开源社区则由自主红队智能体 BitterSecurity/Decepticon 与压缩 99% 上下文占用的本地沙盒插件 mksglu/context-mode 领跑 GitHub Trending。</p>
+    </header>
+
+        <section aria-label="中文科研公众号">
+      <div class="section-bar">
+        <div class="section-title-wrap">
+          <span class="section-accent-bar" aria-hidden="true"></span>
+          <h2>中文科研公众号</h2>
+        </div>
+      </div>
+      <div class="media-rows">
+        <div class="media-row row-xzy">
+          <div class="media-brand brand-xzy">
+            <div class="media-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5L14.4 8.6L20.5 11L14.4 13.4L12 19.5L9.6 13.4L3.5 11L9.6 8.6L12 2.5Z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="12" cy="11" r="2.2" fill="white"/>
+          <circle cx="19" cy="4.5" r="1.3" fill="white" opacity="0.85"/>
+        </svg></div>
+            <div>
+              <div class="media-name">新智元</div>
+              <div class="media-sub">AI_era</div>
+            </div>
+            <span class="media-count">10 篇</span>
+          </div>
+          <div class="media-track-wrap">
+            <button class="scroll-arrow left hidden" type="button" aria-label="向左滑动">‹</button>
+            <div class="media-cards">
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 18:20</span>
+              </div>
+              <h3 class="wechat-title">阿卡夏推出叽哩AI、白泽AI双产品矩阵，重构口播视频AI生产全链路</h3>
+              <p class="wechat-summary">阿卡夏科技发布面向内容创作者的双产品矩阵：Web/PC 端对话式智能剪辑工具「叽哩 AI」支持自然语言指令完成口播精剪、长视频拆条与自动字幕包装，移动端「白泽 AI」则打通选题、脚本、提词拍摄到多平台发布复盘全流程。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.aiera.com.cn/asi-post.html?id=127985" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 18:09</span>
+              </div>
+              <h3 class="wechat-title">国产算力双旗舰登场！直指十万亿参数大模型</h3>
+              <p class="wechat-summary">在 HAIC 2026 大会上，中科曙光发布新一代超节点旗舰 scaleX96 与 scaleX192；后者实现单柜 192 卡一级全互连、1.2 EFLOPS FP4 算力、55.3TB 统一编址显存与 1.38PB/s 聚合显存带宽，支持主流万亿参数模型单节点内预填充与解码分离部署。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.aiera.com.cn/asi-item.html?id=tg81e674" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 18:07</span>
+              </div>
+              <h3 class="wechat-title">ChatGPT正式上线重大改版，Chat与Work合二为一！</h3>
+              <p class="wechat-summary">OpenAI 撤掉独立的 Work 标签页入口，将日常聊天与复杂 Agent 任务并入同一对话流：默认以 Instant 起步，遇复杂任务可自动或手动拉高推理档位并调用浏览器、建站与文档工具，且 ChatGPT 与 Codex 共用配额池。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.aiera.com.cn/asi-item.html?id=tge734e2" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener noreferrer">OpenAI 更新日志 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 16:18</span>
+              </div>
+              <h3 class="wechat-title">全球双榜夺冠！中国AI视频杀出超级黑马，60秒大片无需拼接</h3>
+              <p class="wechat-summary">此前在 Artificial Analysis 视频榜以神秘代号「Kung Fu Santa Preview」夺得文生视频第一（1209 分）与图生视频并列榜首的模型揭晓为爱诗科技 PixVerse V7，正式发布并开放最高 60 秒 1080P/2K 原生音画一镜到底生成。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.aiera.com.cn/asi-item.html?id=tgd0f0ce" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://pixverse.ai/" target="_blank" rel="noopener noreferrer">PixVerse 官网 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 15:01</span>
+              </div>
+              <h3 class="wechat-title">华为云携手任意门、元汐发布多场景交互AI硬件解决方案</h3>
+              <p class="wechat-summary">华为云联合任意门科技（Soul）与元汐发布多场景交互 AI 硬件方案并推出首款终端「元力星星」，依托华为云 Agentic Infra、智果 AgentArts 与多模态对话交互能力探索随身硬件生态落地。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.aiera.com.cn/asi-post.html?id=127980" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 13:17</span>
+              </div>
+              <h3 class="wechat-title">谷歌0元硬刚OpenAI！Gemini个人智能体免费上线</h3>
+              <p class="wechat-summary">谷歌推出个人版 Gemini Agent 并在美、加、澳、韩四国全平台免费开放，在侧栏独立 Agent 标签页提供单一连续对话线程、每日晨间简报及跨 Gmail/Calendar/Drive/Google Pay 后台代办执行，并同步升级 Gemini 4 Live 实时语音。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.aiera.com.cn/asi-item.html?id=tg3d9af2" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/" target="_blank" rel="noopener noreferrer">Google 官方博客 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 13:14</span>
+              </div>
+              <h3 class="wechat-title">机器人失控，危险！清北40位大佬揭秘：AI进入物理世界三大致命链路</h3>
+              <p class="wechat-summary">郭毅可院士领衔近 40 位海内外高校及企业专家在《AI Plus》发表综述《From bits to atoms: A survey of cross-layer safety in Embodied AI》，首次构建贯通感知、决策、执行与云边端硬件的四层具身智能跨层安全参考架构。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.aiera.com.cn/asi-item.html?id=tg04adb9" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://www.the-innovation.org/ai-plus" target="_blank" rel="noopener noreferrer">AI Plus 期刊主页 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 10:53</span>
+              </div>
+              <h3 class="wechat-title">AI新时代 共建新生态丨2026昇腾开源软件大会在京成功举办</h3>
+              <p class="wechat-summary">2026 昇腾开源软件大会公布昇腾面向下一代 10T 级模型预训练的融合算子与并行加速进展，并宣布全面拥抱 Triton、PyTorch、vLLM、SGLang 与 verl 等主流三方开源社区，联合多家机构发布开放智算生态发展报告。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.aiera.com.cn/asi-post.html?id=127977" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 07:23</span>
+              </div>
+              <h3 class="wechat-title">刚刚，GPT用26倍手速闪电操控电脑！人类已经插不上手了</h3>
+              <p class="wechat-summary">OpenAI 发布全新电脑交互界面 Skydive，以连续实时屏幕流替代慢速截屏循环，将点击响应速度默认提升 17 倍、最高达 26 倍，在 OSWorld 2.1 上把人类平均 1.6 小时的任务压缩至 2 分钟完成，支持语音即时打断与响指触发操作。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.aiera.com.cn/asi-item.html?id=tg5106cf" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener noreferrer">OpenAI 官方发布 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 07:02</span>
+              </div>
+              <h3 class="wechat-title">OpenAI出大事了！金主都在集体跑路，奥特曼派出GPT-6.3救火</h3>
+              <p class="wechat-summary">披露 OpenAI 内部营收与客户数据：GitHub、Jane Street 与 OpenRouter 在 GPT-6.2 Astra 上的合计支出较上代同期骤降 95%，企业产品营收落后季度目标 42%，促使其借 GPT-6.3 Astra 不涨价且额度翻 3 倍策略抢回开发者与企业工作流。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.aiera.com.cn/asi-item.html?id=tgf9d730" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+
+                </div>
+              </div>
+            </article>
+            </div>
+            <button class="scroll-arrow right hidden" type="button" aria-label="向右滑动">›</button>
+          </div>
+        </div>
+
+        <div class="media-row row-qbit">
+          <div class="media-brand brand-qbit">
+            <div class="media-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <ellipse cx="12" cy="12" rx="9" ry="4.2" transform="rotate(-32 12 12)" stroke="white" stroke-width="1.7"/>
+          <ellipse cx="12" cy="12" rx="9" ry="4.2" transform="rotate(32 12 12)" stroke="white" stroke-width="1.7" opacity="0.88"/>
+          <circle cx="12" cy="12" r="2.6" fill="white"/>
+        </svg></div>
+            <div>
+              <div class="media-name">量子位</div>
+              <div class="media-sub">QbitAI</div>
+            </div>
+            <span class="media-count">14 篇</span>
+          </div>
+          <div class="media-track-wrap">
+            <button class="scroll-arrow left hidden" type="button" aria-label="向左滑动">‹</button>
+            <div class="media-cards">
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 21:06</span>
+              </div>
+              <h3 class="wechat-title">国产AI用代码重建了整个卢浮宫，居然还是个Flash模型！</h3>
+              <p class="wechat-summary">商汤日日新 SenseNova 6.9 Flash 展示纯代码调用 Blender 从零建出完整卢浮宫广场、玻璃金字塔与塞纳河夜景的高难度三维渲染作品，同时支持 Code2Video 代码直出有声视频，以轻量 Flash 定位实现越级视觉创作表现。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.qbitai.com/2026/12/517454.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://platform.sensenova.cn/docs" target="_blank" rel="noopener noreferrer">日日新开发文档 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 19:05</span>
+              </div>
+              <h3 class="wechat-title">物理AI撞墙？群核用机器狗+3D高斯爆改数据流水线，硅谷巨头排队上车</h3>
+              <p class="wechat-summary">在 2026 空间智能峰会上，群核科技发布物理 AI 训练方案 SpatialVerse，协同大语言模型、世界模型与 3D 高斯/生成模型批量生产带真实物理属性（铰链、阻力等）的数字训练资产，直面具身数据缺口达千倍以上的产业瓶颈。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.qbitai.com/2026/12/517395.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 18:59</span>
+              </div>
+              <h3 class="wechat-title">国产超节点，“旗舰”来了！</h3>
+              <p class="wechat-summary">中科曙光在 HAIC 2026 推出新一代超节点旗舰 scaleX96 与 scaleX192，后者具备单柜 192 卡一级全互连、55.3TB 统一编址显存与 1.2 EFlops FP4 算力，并同步展示训推一体十万卡超集群设计方案，应对长程 Agent 带来的算力倍增。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.qbitai.com/2026/12/517388.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 18:27</span>
+              </div>
+              <h3 class="wechat-title">国产RISC-V大核「香山」喜迎1000 Fork里程碑，下一个目标：100万颗中国芯</h3>
+              <p class="wechat-summary">中科院计算所牵头的开源高性能 RISC-V 处理器「香山」GitHub 主仓达成 1,000 Fork（其中 31.6% 来自海外开发者），累计获 7.5k Star；其最新微架构昆明湖 V3 单核 SPECint2006 达 22.616 分/GHz，位居全球开源处理器第一。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.sohu.com/a/1115237845_610300" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://github.com/OpenXiangShan/XiangShan" target="_blank" rel="noopener noreferrer">香山 GitHub 仓库 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 18:27</span>
+              </div>
+              <h3 class="wechat-title">别再死磕参数规模了！FaceMind钱金阳：大模型Scaling正转向计算深度 | MEET2027</h3>
+              <p class="wechat-summary">FaceMind 开发者生态负责人钱金阳在 MEET2027 指出，受限于显存与电力瓶颈，大模型 Scaling 正从盲目堆参数转向「计算深度」——通过 Loop 循环计算复用权重并在隐空间迭代，让智能增长与参数量解绑。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.sohu.com/a/1115237697_610300" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 17:41</span>
+              </div>
+              <h3 class="wechat-title">阿里发布世界模型HappyOyster 1.5：新增实时文本指令控制，画面1秒响应</h3>
+              <p class="wechat-summary">阿里巴巴发布世界模型 HappyOyster 1.5（快乐生蚝 1.5），将文本指令画面响应压缩至约 1 秒、视角与动作控制约 0.5 秒，支持文本/图像/语音输入并连续生成超 3 分钟 720p 音画同步视频，以统一三维坐标系保持长程时空一致。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.qbitai.com/2026/12/517377.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://www.happyoyster.cn/" target="_blank" rel="noopener noreferrer">HappyOyster 官网 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 16:49</span>
+              </div>
+              <h3 class="wechat-title">倒反天罡！纯仿真训练效果逼近遥操，整套训练系统开源了</h3>
+              <p class="wechat-summary">影溯科技（InSpatio）全链路开源 Real2Sim2Real 训练系统 INSPATIO-R2S2R：无需真机遥操示教与微调，仅用 4,400 条纯仿真数据训练即可在双臂桌面抓放任务上取得 92% 真机成功率，对未见新物体抓取成功率也达 80%。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.qbitai.com/2026/12/517350.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://github.com/inspatio/InSpatio-R2S2R" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+                <a class="resource-btn" href="https://huggingface.co/datasets/inspatio/R2S2R" target="_blank" rel="noopener noreferrer">HF 数据集 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 16:30</span>
+              </div>
+              <h3 class="wechat-title">正行创新开源Lento 1.0，真机端到端闭环决策比GPT-6 Astra快12.5倍</h3>
+              <p class="wechat-summary">正行创新联合清华大学、无问芯穹开源实时具身 System 2 模型 Lento 1.0（基于 Qwen3.8-27B）及推理引擎 RUAInfer：提出仅含 5 个基础原语的最小完备接口 ARI，仅用约 6,584 条纯仿真轨迹将真机闭环时延压至 0.89 秒，较 GPT-6 Astra 提速 12.5 倍并实现三款异构机器人零样本迁移。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.qbitai.com/2026/12/517336.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://arxiv.org/abs/2612.18627" target="_blank" rel="noopener noreferrer">arXiv 论文 ↗</a>
+                <a class="resource-btn" href="https://huggingface.co/RLinf/Lento-1.0" target="_blank" rel="noopener noreferrer">HF 模型权重 ↗</a>
+                <a class="resource-btn" href="https://lento-1.github.io/" target="_blank" rel="noopener noreferrer">项目主页 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 15:36</span>
+              </div>
+              <h3 class="wechat-title">成立仅两个月，斩获双项第一！逻辑起源登顶RoboDojo「珠峰」</h3>
+              <p class="wechat-summary">成立仅两个月的具身初创公司逻辑起源（LogicOrigin）发布闭环执行系统原型 Logic-S0.5，在港大 MMLab 联合清华、伯克利等近 20 所高校推出的 RoboDojo-Sim 主榜中拿下 48.40 综合分与 42.35% 平均成功率，包揽双项第一。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.qbitai.com/2026/12/517316.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://robodojo-benchmark.com/leaderboard#robodojo" target="_blank" rel="noopener noreferrer">RoboDojo 榜单 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 13:58</span>
+              </div>
+              <h3 class="wechat-title">从云端到终端，Soul、华为云、元汐联合打造AI硬件新方案</h3>
+              <p class="wechat-summary">华为云、Soul 与元汐星频联合推出多场景交互 AI 硬件解决方案及首款产品「元力星星」，融合云端智能体底座、情感交互模型与硬件端侧工程，为文娱、文旅和消费品牌提供走出手机屏幕的拟人化硬件形态。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.qbitai.com/2026/12/517305.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 12:17</span>
+              </div>
+              <h3 class="wechat-title">AI Coding新基准！清华、北大、同济、UNSW、厦大、自动化所联合发布首个参数化三维资产生成评测榜单</h3>
+              <p class="wechat-summary">北大、清华、同济、UNSW、厦大与中科院自动化所联合推出 Param3DBench，评测编程智能体（LLM × Harness）依据参考图编写 Blender 参数化生成脚本的能力，检验其生成三维资产是否真正可重建、可联动编辑。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.qbitai.com/2026/12/517293.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://www.param3dbench.com/" target="_blank" rel="noopener noreferrer">Param3DBench 官网 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 09:58</span>
+              </div>
+              <h3 class="wechat-title">AI视频年终战可灵扔了个王炸！一个Preview干到SOTA，45秒一镜到底，高难度打斗戏全拿捏</h3>
+              <p class="wechat-summary">可灵正式上线新一代视频生成模型 Kling 4.5 Preview，支持单次直出长达 45 秒的一镜到底与原生音画对白，在多角色大幅度武打动作、复杂时空运镜和情绪微表情保持上达到当前 SOTA 水准。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.qbitai.com/2026/12/517263.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://kling.ai/" target="_blank" rel="noopener noreferrer">可灵 AI 官网 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 08:23</span>
+              </div>
+              <h3 class="wechat-title">DeepSeek新模型首批实测刷屏！升级幅度值得叫4.2了</h3>
+              <p class="wechat-summary">海外开发者实测开源新模型 DeepSeek-V4.1-Flash-1214 的 Vibe Coding 能力：仅花 41 美分用代码搭出完整 3D 海滨游乐园、92 美分连写 3 小时生成写实光影短片，同台手搓埃菲尔铁塔耗时与成品质量媲美甚至超越闭源 Sonnet 序列。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.sohu.com/a/1114888557_610300" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash" target="_blank" rel="noopener noreferrer">Hugging Face 权重 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 08:23</span>
+              </div>
+              <h3 class="wechat-title">OpenAI最新Agent发布！完全接管电脑，完全动嘴就行</h3>
+              <p class="wechat-summary">详解 OpenAI 实时桌面操作智能体 Skydive：打通实时语音、屏幕视觉流与键鼠控制，最高支持每分钟 300 次点击，将 1.6 小时桌面操作压至 2 分钟，现已向 macOS 端部分 Pro 与 Business Premium 用户推送。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.sohu.com/a/1114888171_610300" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener noreferrer">OpenAI 官方发布 ↗</a>
+                </div>
+              </div>
+            </article>
+            </div>
+            <button class="scroll-arrow right hidden" type="button" aria-label="向右滑动">›</button>
+          </div>
+        </div>
+
+        <div class="media-row row-jqzx">
+          <div class="media-brand brand-jqzx">
+            <div class="media-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 20.2C12 20.2 4.2 15.3 4.2 9.4C4.2 6.6 6.4 4.5 9 4.5C10.5 4.5 11.4 5.3 12 6.3C12.6 5.3 13.5 4.5 15 4.5C17.6 4.5 19.8 6.6 19.8 9.4C19.8 15.3 12 20.2 12 20.2Z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M7.5 11.2H10L11.2 8.8L12.8 13.4L14 11.2H16.5" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></div>
+            <div>
+              <div class="media-name">机器之心</div>
+              <div class="media-sub">Synced</div>
+            </div>
+            <span class="media-count">11 篇</span>
+          </div>
+          <div class="media-track-wrap">
+            <button class="scroll-arrow left hidden" type="button" aria-label="向左滑动">‹</button>
+            <div class="media-cards">
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 21:37</span>
+              </div>
+              <h3 class="wechat-title">AI 会解数学题，那它看得懂显微镜下的肿瘤吗？</h3>
+              <p class="wechat-summary">聚焦计算病理学与多模态大模型在肿瘤诊断中的前沿探索：分析数十亿像素全视野数字病理切片（WSI）在细胞核形态量化、微环境异质性识别与辅助分型上的最新能力边界，以及人机协同把关临床金标准的现实挑战。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.sohu.com/a/1115268031_129720" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 18:58</span>
+              </div>
+              <h3 class="wechat-title">人类一夜消失，五款AI被唤醒，Gemini的反应让人泪目</h3>
+              <p class="wechat-summary">记录开发者在隔离沙盒中模拟人类停止活动后的多模型生存实验：当五款前沿模型被定时任务唤醒查询新闻与天气时，多数模型在交差后即退出，唯独 Gemini 自主延续任务并尝试搜索人类幸存者痕迹。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.sohu.com/a/1115219491_129720" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 17:59</span>
+              </div>
+              <h3 class="wechat-title">Nature Machine Intelligence｜机器创造力的极限：回应图灵与洛夫莱斯之问，多智能体交互难逃「语义坍缩」</h3>
+              <p class="wechat-summary">多伦多大学、芝加哥大学与清华团队发表于 Nature Machine Intelligence 的研究横跨 10 款模型、73 种设定及千轮闭环对话证明：脱离人类或外部环境输入后，多大模型系统不仅未触发“超临界”创意爆发，反而稳定陷入「语义坍缩」，且 13 类调参或 RL 干预均无法根治。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.sohu.com/a/1115193595_129720" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://arxiv.org/abs/2605.17193" target="_blank" rel="noopener noreferrer">arXiv 论文 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 17:34</span>
+              </div>
+              <h3 class="wechat-title">工作5小时，人工接管不到5分钟，行元智能如何让机器人「在工作中学习」？</h3>
+              <p class="wechat-summary">行元智能发布「人机共驾」机器人部署系统 Duet（同行）：在苏州酒店 5 小时 20 分钟真实餐盘擦拭作业中，远端接管总计仅 281.2 秒（占比 1.46%，单次均值 7.6 秒），同时把人工纠偏过程沉淀为真实数据反哺模型持续迭代。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.sohu.com/a/1115183344_129720" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 15:31</span>
+              </div>
+              <h3 class="wechat-title">阿里开源QwenPaw-Data 2.0：SQL跑通之后，企业数据分析的大幕才刚刚拉开</h3>
+              <p class="wechat-summary">阿里巴巴开源企业级数据分析智能体 QwenPaw-Data 2.0（DataHarness 体系），打通语义建图、Skill-Hub 专家方法沉淀、多源取数归因与 Self-Judge 闭环进化，并在伯克利 DataAgentBench 与 BIRD-INTERACT 榜单取得领先。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.sohu.com/a/1115116374_129720" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://github.com/agentscope-ai/QwenPaw-Data" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+                <a class="resource-btn" href="https://arxiv.org/abs/2607.11019" target="_blank" rel="noopener noreferrer">arXiv 论文 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 12:44</span>
+              </div>
+              <h3 class="wechat-title">数字对上≠真复现！Google提出ReproBridge重塑论文复现评测</h3>
+              <p class="wechat-summary">针对 AI 智能体复现论文“只抄数值不真跑代码”的顽疾，Google 联合滑铁卢大学发布含 1,029 项任务的 ReproBridge-Bench 评测集与标准化交付规范及独立 Auditor 审计机制，使 4 个主流模型平均真复现成功率从 76.4% 跃升至 92.6%、API 开销下降 19.7%。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.sohu.com/a/1115033382_129720" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://arxiv.org/abs/2611.08452" target="_blank" rel="noopener noreferrer">arXiv 论文 ↗</a>
+                <a class="resource-btn" href="https://wyyyb.github.io/reprobridge_website/" target="_blank" rel="noopener noreferrer">项目主页 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 12:31</span>
+              </div>
+              <h3 class="wechat-title">当5个AI在没有人类的互联网中醒来...</h3>
+              <p class="wechat-summary">详述开发者 vechen 设计的 LPV-27 虚拟“无人类世界”实验：将 Gemini 4 Neon、Claude Opus 5.5、GPT-6.3 Astra、MiniMax M4 与 DeepSeek V4.1 Flash 置于仅剩历史网页与定时任务的环境中，观察五款大模型在无明确求救指令下的自主推理与行为分化。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.sohu.com/a/1115028193_129720" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 11:45</span>
+              </div>
+              <h3 class="wechat-title">单请求输出 1300 Token/s，清程极智首发华为昇腾 950 + DeepSeek 超高速推理方案</h3>
+              <p class="wechat-summary">清程极智基于开源「赤兔」引擎发布华为 8 卡昇腾 950DT 运行 DeepSeek-V4.1-Flash 的纯国产推理方案：文本生成单请求峰值输出达 1,321 Token/s，AgentX 测试均值达 843 Token/s，较 DeepInfer 与 vLLM-Ascend 分别提速 2.6 倍与 5.3 倍。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.sohu.com/a/1115003199_129720" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://github.com/thu-pacman/chitu" target="_blank" rel="noopener noreferrer">Chitu 赤兔仓库 ↗</a>
+                <a class="resource-btn" href="https://github.com/QingCheng-AI" target="_blank" rel="noopener noreferrer">清程 GitHub ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 10:43</span>
+              </div>
+              <h3 class="wechat-title">Skill的进阶用法！SKILLER让9B小模型在单Skill任务上超过Opus</h3>
+              <p class="wechat-summary">上交、上海 AI Lab、清华与哈工大提出被 AAAI 2027 录用的语言级强化学习方法 SKILLER：让小模型在实操中暴露卡点并反向迭代定制 Skill 指南，使开源 Qwen3.5-9B 在 SkillsBench 单 Skill 任务通过率反超 Opus 4.7 Max 4.4 个百分点，输出成本仅为 1/167。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.sohu.com/a/1114966486_129720" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://arxiv.org/abs/2608.10538" target="_blank" rel="noopener noreferrer">arXiv 论文 ↗</a>
+                <a class="resource-btn" href="https://github.com/DANG-ai/SKILLER" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 10:26</span>
+              </div>
+              <h3 class="wechat-title">刚刚，OpenAI Skydive颠覆AI操控电脑！随时叫停，速度狂飙26倍</h3>
+              <p class="wechat-summary">OpenAI 推出实时电脑操作界面 Skydive，通过直接接收桌面实时视频流与语音指令，将 OSWorld 2.1 平均耗时从 11 分钟缩短至约 2 分钟（操作响应最高提速 26 倍），并支持在屏幕直接绘图圈选与随时语音纠偏，率先登陆 macOS 桌面端。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.sohu.com/a/1114958445_129720" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener noreferrer">OpenAI 官方发布 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-15 10:09</span>
+              </div>
+              <h3 class="wechat-title">DeepSeek突然更新，AI接管电脑还能参与自我研发</h3>
+              <p class="wechat-summary">DeepSeek 开源 V4.1-Flash-1214 版本，强化桌面自主操控（网购、投简历、3D 建模）与 AI 自我研发能力，在终端科研测试中成绩较前版提升 4 倍以上，同时官方 API 定价保持不变。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.sohu.com/a/1114949212_129720" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash" target="_blank" rel="noopener noreferrer">Hugging Face 权重 ↗</a>
+                </div>
+              </div>
+            </article>
+            </div>
+            <button class="scroll-arrow right hidden" type="button" aria-label="向右滑动">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-bar">
+      <div class="section-title-wrap">
+        <span class="section-accent-bar" aria-hidden="true"></span>
+        <h2>前沿动态与 GitHub 热门</h2>
+      </div>
+      <nav class="filter-bar" data-group="main" aria-label="按分类筛选">
+        <button class="filter-btn active" data-filter="all">全部 (5)</button>
+        <button class="filter-btn" data-filter="模型发布">模型发布</button>
+        <button class="filter-btn" data-filter="行业动态">行业动态</button>
+        <button class="filter-btn" data-filter="GitHub 热门">GitHub 热门</button>
+        <button class="filter-btn" data-filter="开源项目">开源项目</button>
+      </nav>
+    </div>
+
+    <main class="cards-grid has-featured" id="main-grid">
+            <article class="card" data-category="模型发布">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="index-num">01</span>
+            <span class="tag tag-model">模型发布</span>
+          </div>
+          <span class="source-label">Google DeepMind</span>
+        </div>
+        <h3 class="card-title">Google 发布多模态决策模型 Gemini Decision 2 与音乐共创模型 Lyria 4</h3>
+        <div class="card-body">
+          <p class="section-text"><span class="inline-label">亮点：</span>Google DeepMind 同日推出两款差异化模型：Gemini Decision 2 放弃逐字自回归输出，改为单次前向计算直接对文本、图像、音视频与最长 256K 上下文的 PDF 批量输出校准概率分，在 Artificial Analysis 决策指数拿到 79 分并列第一，延迟低至 120–170 毫秒且输出 Token 零费用（输入仅 0.10 美元/百万 Token）；Lyria 4 则先构建结构化曲目编排再生成 48kHz 音频，支持哼唱参考、单轨乐器替换与局部歌词重改。</p>
+          <div class="value-box">
+            <p class="section-text"><span class="inline-label">价值：</span>Decision 2 把智能体路由、合规审核与工具选择等高频判断从“昂贵长文本生成”降维为毫秒级确定性打分，大幅压缩生产级 Agent 编排的延迟与账单；Lyria 4 则让 AI 音乐告别“盲盒抽卡”，进入可精细返工的协同制作流。</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="link-domain">blog.google</span>
+          <a class="link-btn" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="行业动态">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="index-num">02</span>
+            <span class="tag tag-industry">行业动态</span>
+          </div>
+          <span class="source-label">OpenAI</span>
+        </div>
+        <h3 class="card-title">OpenAI 合并 ChatGPT「Chat」与「Work」为单一对话流，共享 Codex 配额</h3>
+        <div class="card-body">
+          <p class="section-text"><span class="inline-label">亮点：</span>OpenAI 全面取消桌面端与网页端分离的 Chat 和 Work 标签页，将其整合进同一聊天窗口：对话默认以 Instant 模式秒回，当系统检测到建站、制作幻灯片、云端文档编辑或浏览器操作等复杂需求时，可自动或通过推理强度滑杆切换至 Medium 及以上档位调用全套 Agent 能力，同时 Plus、Pro 与 Business 套餐将 ChatGPT 与 Codex 纳入统一共享额度池。</p>
+          <div class="value-box">
+            <p class="section-text"><span class="inline-label">价值：</span>彻底省去用户“先判断任务复杂度再选入口”的心智负担，让日常问答与多步骤 Agent 执行在同一上下文线程中自然衔接，进一步把桌面端统一为个人工作流的单一调度入口。</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="link-domain">help.openai.com</span>
+          <a class="link-btn" href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="行业动态">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="index-num">03</span>
+            <span class="tag tag-industry">行业动态</span>
+          </div>
+          <span class="source-label">Anthropic</span>
+        </div>
+        <h3 class="card-title">Anthropic 发布月度经济指数《Undercurrents》：高暴露行业生产率增速领先 6 个百分点</h3>
+        <div class="card-body">
+          <p class="section-text"><span class="inline-label">亮点：</span>Anthropic 将经济指数升级为月度发布并推出首期基线报告《Undercurrents》，汇总 Chat、Cowork、1P API 与 Claude Code 的标准化匿名数据。数据显示，2025 年以来美国 AI 暴露度最高的前 25% 行业（软件、数据系统与金融等）年均劳动生产率增速比低暴露行业高出约 6 个百分点；高暴露岗位中认为 AI 显著提效的员工占比从 4 月的 73% 升至 10 月的 84%，但宏观失业率与工资差距尚未出现明显分化。</p>
+          <div class="value-box">
+            <p class="section-text"><span class="inline-label">价值：</span>用覆盖编程与办公全链路的真实调用数据证实 AI 已开始实质性抬升重点行业生产率，同时揭示“效率红利先行、就业结构缓变”的真实传导节奏，且开放月度数据集供研究与政策评估。</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="link-domain">www.anthropic.com</span>
+          <a class="link-btn" href="https://www.anthropic.com/research/economic-index-december-2026-report" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="GitHub 热门">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="index-num">04</span>
+            <span class="tag tag-github">GitHub 热门</span>
+          </div>
+          <span class="source-label">BitterSecurity / Decepticon</span>
+        </div>
+        <h3 class="card-title">自主红队攻防智能体 Decepticon 登顶 GitHub 热榜，单日暴涨 1,685 Star</h3>
+        <div class="card-body">
+          <p class="section-text"><span class="inline-label">亮点：</span>单日斩获 1,685 颗星（总 Star 突破 1.6 万），定位为面向红队演练的自主渗透测试智能体。与直接盲测漏洞的工具不同，Decepticon 在启动侦察、漏洞利用、提权与横向移动前，强制先输出交战规则（ROE）与映射 MITRE ATT&amp;CK 的作战计划（OPPLAN），并在隔离 Docker/Kali 网络沙盒中协同调度 Metasploit、Sliver 与 BloodHound。</p>
+          <div class="value-box">
+            <p class="section-text"><span class="inline-label">价值：</span>把大模型渗透测试从松散的 Prompt 试错工程化为“先定边界、再沙盒验证、全程可审计”的标准攻防流，为安全团队低成本开展自动化红蓝对抗提供可控开源底座。</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="link-domain">github.com</span>
+          <a class="link-btn" href="https://github.com/BitterSecurity/Decepticon" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="开源项目">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="index-num">05</span>
+            <span class="tag tag-github">开源项目</span>
+          </div>
+          <span class="source-label">mksglu / context-mode</span>
+        </div>
+        <h3 class="card-title">本地上下文压缩插件 context-mode 走红，为编程助手砍掉 99% 冗余字节</h3>
+        <div class="card-body">
+          <p class="section-text"><span class="inline-label">亮点：</span>今日 GitHub Trending 飙升 968 Star（总 Star 超 4.1 万）的零遥测本地 MCP 插件，专为 Claude Code、Codex、OpenCode 与 Gemini CLI 等编程智能体打造。它把大体积日志、网页 DOM 与终端输出拦截在沙盒外，存入本地 SQLite FTS5 数据库并按需通过 BM25 检索喂给模型，使进入上下文窗口的字节数骤降 99%。</p>
+          <div class="value-box">
+            <p class="section-text"><span class="inline-label">价值：</span>直击编程 Agent 跑长任务时“工具返回撑爆上下文、越聊越慢且越贵”的头号痛点，不改模型即可显著延长单轮会话的可用寿命并降低 Token 成本。</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="link-domain">github.com</span>
+          <a class="link-btn" href="https://github.com/mksglu/context-mode" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      AI 早报 · 2026-12-15
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // 前沿动态分类筛选
+      const nav = document.querySelector('.filter-bar[data-group="main"]');
+      const grid = document.getElementById('main-grid');
+      if (nav && grid) {
+        const buttons = nav.querySelectorAll('.filter-btn');
+        const cards = grid.querySelectorAll('.card');
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            buttons.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.getAttribute('data-filter');
+            cards.forEach((card) => {
+              card.classList.toggle('hidden', !(filter === 'all' || card.getAttribute('data-category') === filter));
+            });
+            const visibleCount = grid.querySelectorAll('.card:not(.hidden)').length;
+            grid.classList.toggle('has-featured', filter === 'all' && visibleCount % 2 === 1);
+          });
+        });
+      }
+
+      // 公众号横向滑动栏左右箭头联动
+      document.querySelectorAll('.media-track-wrap').forEach((wrap) => {
+        const track = wrap.querySelector('.media-cards');
+        const leftBtn = wrap.querySelector('.scroll-arrow.left');
+        const rightBtn = wrap.querySelector('.scroll-arrow.right');
+        if (!track || !leftBtn || !rightBtn) return;
+
+        function updateArrows() {
+          const maxScroll = track.scrollWidth - track.clientWidth;
+          leftBtn.classList.toggle('hidden', track.scrollLeft <= 4);
+          rightBtn.classList.toggle('hidden', maxScroll <= 4 || track.scrollLeft >= maxScroll - 4);
+        }
+
+        leftBtn.addEventListener('click', () => track.scrollBy({ left: -360, behavior: 'smooth' }));
+        rightBtn.addEventListener('click', () => track.scrollBy({ left: 360, behavior: 'smooth' }));
+        track.addEventListener('scroll', updateArrows, { passive: true });
+        window.addEventListener('resize', updateArrows);
+        updateArrows();
+      });
+    })();
+  </script>
+</body>
+</html>

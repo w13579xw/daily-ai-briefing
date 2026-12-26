@@ -128,7 +128,7 @@ DASHBOARD_TEMPLATE = r"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>AI 情报总看板 · 早报与周报索引</title>
   <style>
     :root {
@@ -165,6 +165,8 @@ DASHBOARD_TEMPLATE = r"""<!DOCTYPE html>
       line-height: 1.55;
       padding: 20px 20px 44px;
       min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .container { max-width: 1280px; margin: 0 auto; }
@@ -453,6 +455,14 @@ DASHBOARD_TEMPLATE = r"""<!DOCTYPE html>
       .weekly-grid, .daily-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 680px) {
+      body { padding: 12px 12px 32px; }
+      .hero { padding: 16px 14px 14px; border-radius: 16px; }
+      h1 { font-size: 20px; }
+      .search-input { font-size: 16px; padding: 10px 36px 10px 14px; }
+      .mode-switch { width: 100%; }
+      .mode-btn { flex: 1; text-align: center; padding: 8px 10px; }
+      .filter-bar { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+      .filter-btn { flex-shrink: 0; padding: 6px 12px; font-size: 12.5px; }
       .weekly-grid, .daily-grid, .article-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -600,7 +610,7 @@ DASHBOARD_TEMPLATE = r"""<!DOCTYPE html>
       weeklySection.classList.add('hidden');
     } else {
       weeklyGrid.innerHTML = DATA.weeklies.map((w) => `
-        <a class="weekly-card" href="${esc(w.rel_path)}">
+        <a class="weekly-card" href="${encodeURI(w.rel_path)}">
           <div class="weekly-top">
             <span class="weekly-pill">每周精选 · TOP ${w.count}</span>
             <span class="article-date">${esc(w.range)}</span>
@@ -623,7 +633,7 @@ DASHBOARD_TEMPLATE = r"""<!DOCTYPE html>
         articlesSection.classList.add('hidden');
         archiveHint.textContent = `共 ${DATA.dailies.length} 期，点击卡片打开当日完整早报`;
         dailyGrid.innerHTML = DATA.dailies.map((d) => `
-          <a class="daily-card" href="${esc(d.rel_path)}">
+          <a class="daily-card" href="${encodeURI(d.rel_path)}">
             <div class="daily-head">
               <span class="daily-date">${esc(d.date)} ${esc(d.weekday)}</span>
               <span class="daily-count">${d.count} 篇</span>
@@ -658,7 +668,7 @@ DASHBOARD_TEMPLATE = r"""<!DOCTYPE html>
             <p class="article-sum">${highlightText(a.summary, terms)}</p>
             <div class="article-foot">
               <a class="btn-primary" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
-              <a class="btn-ghost" href="${esc(a.daily_rel)}">打开 ${esc(a.date)} 早报</a>
+              <a class="btn-ghost" href="${encodeURI(a.daily_rel)}">打开 ${esc(a.date)} 早报</a>
             </div>
           </article>
         `).join('');
@@ -719,7 +729,7 @@ def build_dashboard(root_dir: Path) -> Path:
         DASHBOARD_TEMPLATE.replace("__DASHBOARD_JSON__", json_str).replace("__UPDATED_AT__", now_str)
     )
 
-    index_path = root_dir / "index.htm"
+    index_path = root_dir / "index.html"
     index_path.write_text(rendered, encoding="utf-8")
     return index_path
 

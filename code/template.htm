@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>AI早报 - {{DATE_CN}}</title>
   <style>
     :root {
@@ -44,6 +44,8 @@
       -webkit-font-smoothing: antialiased;
       padding: 18px 20px 36px;
       min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .container {
@@ -675,8 +677,14 @@
         margin-left: auto;
       }
       .wechat-card {
-        flex: 0 0 84%;
-        max-width: 84%;
+        flex: 0 0 86%;
+        max-width: 86%;
+      }
+      .scroll-arrow {
+        display: none;
+      }
+      .media-cards {
+        -webkit-overflow-scrolling: touch;
       }
       .cards-grid {
         grid-template-columns: 1fr;
@@ -699,7 +707,7 @@
         <div class="overview-stats">
           <span class="stat-pill">科研公众号 <strong>{{WECHAT_COUNT}}</strong></span>
           <span class="stat-pill">前沿 &amp; GitHub <strong>{{ITEM_COUNT}}</strong></span>
-          <a class="stat-pill" href="../index.htm" style="text-decoration:none;color:#2563eb;font-weight:600;border-color:rgba(37,99,235,0.28);background:#eff6ff;">← 返回总看板</a>
+          <a class="stat-pill" href="../index.html" style="text-decoration:none;color:#2563eb;font-weight:600;border-color:rgba(37,99,235,0.28);background:#eff6ff;">← 返回总看板</a>
         </div>
       </div>
       <p class="summary-lead">{{SUMMARY_LEAD}}</p>

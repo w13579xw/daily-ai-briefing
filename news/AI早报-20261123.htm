@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI早报 - 2026年11月23日</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --border-hover: #cbd5e1;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+        "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      padding: 36px 20px 64px;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 32px 26px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .summary-lead {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .overview-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-pill {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .stat-pill strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 6px 15px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--text-primary);
+      border-color: var(--text-primary);
+      color: #ffffff;
+    }
+
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-hover);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .meta-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .index-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .tag-industry { background: #eff6ff; color: #1d4ed8; }
+    .tag-model { background: #f0fdf4; color: #15803d; }
+    .tag-research { background: #f5f3ff; color: #6d28d9; }
+    .tag-github { background: #fff7ed; color: #c2410c; }
+    .tag-tool { background: #ecfeff; color: #0e7490; }
+
+    .source-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .card-title {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-block {
+      margin-bottom: 14px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .section-text {
+      font-size: 14.8px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .value-box {
+      background: var(--surface-subtle);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    .value-box .section-label {
+      color: #1d4ed8;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .link-btn:hover {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .link-domain {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 20px 14px 44px; }
+      .header-card { padding: 22px 20px 20px; }
+      h1 { font-size: 23px; }
+      .card { padding: 20px 18px; }
+      .card-title { font-size: 17.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-card">
+      <div class="header-top">
+        <div class="brand-row">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <h1>AI 早报</h1>
+        </div>
+        <div class="date-badge">2026年11月23日 · 星期一</div>
+      </div>
+      <p class="summary-lead">昨日聚焦：大模型架构创新（Loop Transformer）、AI+eBPF 内核级实时安全防御、底层预训练 30 秒极限优化，以及解决 Agent 长期记忆与前端审美的热门开源项目。</p>
+      <div class="overview-stats">
+        <span class="stat-pill">精选条目：<strong>5 条</strong></span>
+        <span class="stat-pill">覆盖范围：<strong>AI 前沿动态 + GitHub Trending</strong></span>
+        <span class="stat-pill">更新频率：<strong>每日 08:30 自动生成</strong></span>
+      </div>
+    </header>
+
+    <nav class="filter-bar" aria-label="按分类筛选">
+      <button class="filter-btn active" data-filter="all">全部 (5)</button>
+      <button class="filter-btn" data-filter="模型发布">模型发布</button>
+      <button class="filter-btn" data-filter="开源项目">开源项目</button>
+      <button class="filter-btn" data-filter="技术突破">技术突破</button>
+      <button class="filter-btn" data-filter="GitHub 热门">GitHub 热门</button>
+    </nav>
+
+    <main class="cards">
+            <article class="card" data-category="模型发布">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="index-num">01</span>
+            <span class="tag tag-model">模型发布</span>
+          </div>
+          <span class="source-label">Z.ai</span>
+        </div>
+        <h2 class="card-title">Z.ai 发布旗舰模型 GLM-5.4：用“循环 Transformer”以 750B 参数打出 2T–3T 级推理表现</h2>
+        <div class="section-block">
+          <div class="section-label">核心亮点</div>
+          <p class="section-text">11 月 23 日 Z.ai 正式推出 GLM-5.4，核心创新在于采用 Loop Transformer（循环 Transformer）架构——每个 token 会复用同一组网络层计算两次。官方称这让约 750B 参数的模型达到媲美 2T–3T 超大模型的推理与编程能力，已率先面向订阅用户开放，并计划陆续开放权重与 API。</p>
+        </div>
+        <div class="value-box">
+          <div class="section-label">技术价值</div>
+          <p class="section-text">传统缩放靠无脑堆参数，显存占用和推理成本居高不下。通过层内循环复用把计算深度与参数规模解耦，验证了用架构创新换取推理深度的新路径，也让开发者多了一个可替代 Claude Code 后端的强力编程底座候选。</p>
+        </div>
+        <div class="card-footer">
+          <span class="link-domain">datacamp.com</span>
+          <a class="link-btn" href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGaNZQhzZVtyimDJXPyqD16p-KCI5vY-oGQXCuudVJeLC0ON4hlyGsjAyHz1XGD2qLVVqFh-ekabPrNAxejj3Ly-0jEtbYQMbjkpBjg5Wvyn32Tj9YDHz8xbfs86WH-MUWIS8_VijTcI0b8q6pI4A==" target="_blank" rel="noopener noreferrer">
+            查看原始链接 ↗
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-category="开源项目">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="index-num">02</span>
+            <span class="tag tag-github">开源项目</span>
+          </div>
+          <span class="source-label">OpenAI &amp; Cisco</span>
+        </div>
+        <h2 class="card-title">OpenAI 联手 Cisco 开源 Shirudo：基于 eBPF 的 Linux 运行时安全盾，免重启拦漏洞</h2>
+        <div class="section-block">
+          <div class="section-label">核心亮点</div>
+          <p class="section-text">OpenAI 与 Cisco 联合以 BSD 2-Clause 协议开源安全运行时 Shirudo（意为“盾”）。它基于 Linux eBPF 技术，结合 Codex 自动生成的安全防护规则，能在不重启线上服务、不等永久补丁发布的情况下，实时拦截诸如 Java4Shell 等高危漏洞利用。</p>
+        </div>
+        <div class="value-box">
+          <div class="section-label">技术价值</div>
+          <p class="section-text">从高危漏洞曝光到打补丁、灰度重启往往耗时数小时甚至数天。把 AI 生成防护策略与内核级 eBPF 热插拔结合，将安全响应拉升到秒级代码热修复，对企业线上生产环境的零停机防护极具实战价值。</p>
+        </div>
+        <div class="card-footer">
+          <span class="link-domain">openai.com</span>
+          <a class="link-btn" href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF6oGMQvyUe4wrnXpqJkdUSFTeLOfxoyH6l1cRtaLa7bRNLTMJ435C4Lu1aAw4Th-4yBPJq2bEZWxvqJLIhQo184Pf-8BYKUesrjkYhMXru6JMjrkZRPsI4Er2PQmzF5p0XoMY=" target="_blank" rel="noopener noreferrer">
+            查看原始链接 ↗
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-category="技术突破">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="index-num">03</span>
+            <span class="tag tag-research">技术突破</span>
+          </div>
+          <span class="source-label">NanoGPT 开源社区</span>
+        </div>
+        <h2 class="card-title">NanoGPT 预训练世界纪录被刷新：8 张 H100 仅用 29.90 秒跑完基准训练</h2>
+        <div class="section-block">
+          <div class="section-label">核心亮点</div>
+          <p class="section-text">开源开发者社区刷新了经典 NanoGPT 预训练竞速纪录——通过深度改造开源代码，结合激进的算子融合（kernel fusion）与混合精度策略，在 8×H100 集群上仅耗时 29.90 秒完成目标训练，首次突破 30 秒大关。</p>
+        </div>
+        <div class="value-box">
+          <div class="section-label">技术价值</div>
+          <p class="section-text">这类公开透明的底层竞速基准含金量极高，每一次时间刷新沉淀下来的 CUDA 融合算子与显存优化技巧，都会迅速反哺主流训练框架，直接帮中小团队省下大量算力成本。</p>
+        </div>
+        <div class="card-footer">
+          <span class="link-domain">emergent.sh</span>
+          <a class="link-btn" href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHKBsd4z6oKTM4x1JlvYteKNiwc4Xor2h7pPFu44hrz3XhvFB6l_QlQiqp-S-iyhlr2WSyovJPt_bnD0hNDFm4uCbyA6iYDxG8JmWUo5nC5mKkflZ-KE-CrjWDo35VWgEIVCYsHP13AmrVNsTfdrMghaqavzHb9o2jL" target="_blank" rel="noopener noreferrer">
+            查看原始链接 ↗
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-category="GitHub 热门">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="index-num">04</span>
+            <span class="tag tag-github">GitHub 热门</span>
+          </div>
+          <span class="source-label">thedotmack / claude-mem</span>
+        </div>
+        <h2 class="card-title">thedotmack/claude-mem 走红：给编程 Agent 装上跨会话的“长期记忆层”</h2>
+        <div class="section-block">
+          <div class="section-label">核心亮点</div>
+          <p class="section-text">持续霸榜的 TypeScript 开源工具，专门解决 Claude Code、Codex、OpenClaw 等编程助手“新开会话就失忆”的痛点。它会自动记录开发会话过程，利用 AI 压缩提炼关键上下文，并在下次任务启动时精准注入历史记忆。</p>
+        </div>
+        <div class="value-box">
+          <div class="section-label">技术价值</div>
+          <p class="section-text">长期维护复杂项目最烦每次都要重新给 AI 讲一遍目录规范和踩坑记录。将跨会话记忆抽离成独立中间件，既减少了重复塞上下文的 token 开销，也让编程 Agent 真正越用越顺手。</p>
+        </div>
+        <div class="card-footer">
+          <span class="link-domain">github.com/thedotmack/claude-mem</span>
+          <a class="link-btn" href="https://github.com/thedotmack/claude-mem" target="_blank" rel="noopener noreferrer">
+            访问 GitHub 仓库 ↗
+          </a>
+        </div>
+      </article>
+
+      <article class="card" data-category="GitHub 热门">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="index-num">05</span>
+            <span class="tag tag-github">GitHub 热门</span>
+          </div>
+          <span class="source-label">pbakaus / impeccable</span>
+        </div>
+        <h2 class="card-title">pbakaus/impeccable 上榜：专治 AI 写前端“一眼假”的开源设计审查层</h2>
+        <div class="section-block">
+          <div class="section-label">核心亮点</div>
+          <p class="section-text">用 Rust 编写的热门开源项目，为 AI 编程助手提供一套结构化的设计词表与 UI/UX 审计层，在代码提交前自动识别并拦截常见的“AI 味审美灾难”（如滥用渐变、留白失衡、交互割裂等反模式）。</p>
+        </div>
+        <div class="value-box">
+          <div class="section-label">技术价值</div>
+          <p class="section-text">如今 AI 写前端功能很快，但页面常常一股模板拼凑味。把前端设计规范沉淀为机器可执行的质量门禁，是让 AI 从“能跑通 Demo”迈向“直接交付产品级界面”的关键拼图。</p>
+        </div>
+        <div class="card-footer">
+          <span class="link-domain">github.com/pbakaus/impeccable</span>
+          <a class="link-btn" href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener noreferrer">
+            访问 GitHub 仓库 ↗
+          </a>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      AI 早报 · 生成于 2026-11-23 · 单文件离线可读，点击卡片底部链接即可直达原始来源
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.card');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filter = btn.getAttribute('data-filter');
+          cards.forEach((card) => {
+            if (filter === 'all' || card.getAttribute('data-category') === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

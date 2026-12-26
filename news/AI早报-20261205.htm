@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI早报 - 2026年12月5日</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-subtle: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: rgba(148, 163, 184, 0.24);
+      --border-hover: rgba(99, 102, 241, 0.42);
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+        "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 75% 42% at 15% -5%, rgba(99, 102, 241, 0.14), transparent 60%),
+        radial-gradient(ellipse 65% 40% at 88% 0%, rgba(14, 165, 233, 0.13), transparent 58%),
+        radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 22px 22px;
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding: 18px 20px 36px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* 炫酷毛玻璃顶部概览条 */
+    .header-card {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 18px;
+      padding: 16px 22px 14px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      margin-bottom: 16px;
+    }
+
+    .header-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #4f46e5, #06b6d4, #10b981, #f97316, #4f46e5);
+      background-size: 220% 100%;
+      animation: gradientFlow 8s linear infinite;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 220% 50%; }
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-pulse {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.16);
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.16); }
+      50% { box-shadow: 0 0 0 7px rgba(6, 182, 212, 0.12); }
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .date-badge {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(241, 245, 249, 0.9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 3px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .overview-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stat-pill {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: rgba(248, 250, 252, 0.95);
+      border: 1px solid var(--border);
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .stat-pill strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .summary-lead {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* 分区标题栏 */
+    .section-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0 10px;
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-accent-bar {
+      width: 4px;
+      height: 16px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #4f46e5, #06b6d4);
+    }
+
+    .section-bar h2 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+    }
+
+    /* ===== 上方板块：三行横向科研公众号滑动轨道 ===== */
+    .media-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .media-row {
+      display: grid;
+      grid-template-columns: 144px minmax(0, 1fr);
+      gap: 12px;
+      align-items: stretch;
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .media-brand {
+      border-radius: 12px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 7px;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .media-brand::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.24), transparent 60%);
+      pointer-events: none;
+    }
+
+    .brand-xzy {
+      background: linear-gradient(145deg, #4338ca 0%, #6366f1 55%, #3b82f6 100%);
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.24);
+    }
+
+    .brand-qbit {
+      background: linear-gradient(145deg, #047857 0%, #10b981 55%, #06b6d4 100%);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.24);
+    }
+
+    .brand-jqzx {
+      background: linear-gradient(145deg, #c2410c 0%, #ea580c 55%, #e11d48 100%);
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.24);
+    }
+
+    .media-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .media-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .media-sub {
+      font-size: 11px;
+      opacity: 0.85;
+      font-weight: 500;
+    }
+
+    .media-count {
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* 横向滑动栏容器 */
+    .media-track-wrap {
+      position: relative;
+      min-width: 0;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .media-cards {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scroll-snap-type: x proximity;
+      padding: 2px 2px 6px;
+      width: 100%;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+    }
+
+    .media-cards::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    .media-cards::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .media-cards::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.42);
+      border-radius: 999px;
+    }
+
+    .media-cards::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.65);
+    }
+
+    .scroll-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text-primary);
+      font-size: 16px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+      transition: opacity 0.16s ease, transform 0.16s ease, background 0.16s ease;
+    }
+
+    .scroll-arrow:hover {
+      background: #ffffff;
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .scroll-arrow.left { left: -6px; }
+    .scroll-arrow.right { right: -6px; }
+    .scroll-arrow.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .wechat-card {
+      flex: 0 0 342px;
+      max-width: 342px;
+      scroll-snap-align: start;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .wechat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .row-xzy .wechat-card:hover { border-color: rgba(99, 102, 241, 0.5); }
+    .row-qbit .wechat-card:hover { border-color: rgba(16, 185, 129, 0.5); }
+    .row-jqzx .wechat-card:hover { border-color: rgba(234, 88, 12, 0.5); }
+
+    .wechat-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .time-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 1.5px 8px;
+      border-radius: var(--radius-pill);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wechat-title {
+      font-size: 13.8px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .wechat-summary {
+      font-size: 12.2px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 10px;
+      flex: 1;
+    }
+
+    /* ===== 下方板块：前沿动态与 GitHub 热门 ===== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .cards-grid.has-featured .card:first-child:not(.hidden) {
+      grid-column: span 2;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-hover);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .meta-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .index-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .tag-industry { background: #eff6ff; color: #1d4ed8; }
+    .tag-model { background: #f0fdf4; color: #15803d; }
+    .tag-research { background: #f5f3ff; color: #6d28d9; }
+    .tag-github { background: #fff7ed; color: #c2410c; }
+    .tag-tool { background: #ecfeff; color: #0e7490; }
+
+    .source-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 45%;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .inline-label {
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-right: 4px;
+    }
+
+    .value-box {
+      background: linear-gradient(90deg, rgba(239, 246, 255, 0.85), rgba(248, 250, 252, 0.85));
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 8px 11px;
+    }
+
+    .value-box .inline-label {
+      color: #1d4ed8;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 9px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.32);
+      margin-top: auto;
+    }
+
+    .link-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .link-btn:hover {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .wx-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.8px;
+      font-weight: 600;
+      color: #047857;
+      text-decoration: none;
+      padding: 3.5px 9px;
+      border-radius: 7px;
+      background: #ecfdf5;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .wx-btn:hover {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .resource-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 3.5px 8.5px;
+      border-radius: 7px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .resource-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+      background: #f1f5f9;
+    }
+
+    .link-domain {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 60%;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 760px) {
+      body { padding: 14px 12px 28px; }
+      .media-row {
+        grid-template-columns: 1fr;
+      }
+      .media-brand {
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+        padding: 10px 14px;
+      }
+      .media-count {
+        margin-left: auto;
+      }
+      .wechat-card {
+        flex: 0 0 84%;
+        max-width: 84%;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .cards-grid.has-featured .card:first-child:not(.hidden) {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-card">
+      <div class="header-top">
+        <div class="brand-row">
+          <span class="brand-pulse" aria-hidden="true"></span>
+          <h1>AI 早报</h1>
+          <span class="date-badge">2026年12月5日 · 星期六</span>
+        </div>
+        <div class="overview-stats">
+          <span class="stat-pill">科研公众号 <strong>23</strong></span>
+          <span class="stat-pill">前沿 &amp; GitHub <strong>5</strong></span>
+          <span class="stat-pill">每日 08:30 自动更新</span>
+        </div>
+      </div>
+      <p class="summary-lead">今日 AI 主线聚焦「前沿安全红线、AI 纯数学突破与端侧/跨硬件算力平权」：OpenAI 与 Anthropic 罕见联合声明称未发布模型各自独立发现互联网密码学底层数学弱点，将系统后量子迁移提前至 2027 上半年；OpenAI 在 openai/math 放出 6 篇论文及 Lean 证明宣称证伪四维光滑庞加莱猜想，Google DeepMind 亦以 Gemini 4 攻克 42 年悬案 Cohen–Lenstra 5-挠猜想；同时国内迎来零 CUDA 纯昇腾训出的 285B 开源模型 Xing4.1-Preview 与双奥数金牌级 15B 端侧模型 MiniCPM5-15B-A2.5B，GitHub 开源社区则围绕跨芯片底层兼容（EwokOS/Strata）与 Agent 设计规范（awesome-design-md）快速升温。</p>
+    </header>
+
+        <section aria-label="中文科研公众号">
+      <div class="section-bar">
+        <div class="section-title-wrap">
+          <span class="section-accent-bar" aria-hidden="true"></span>
+          <h2>中文科研公众号</h2>
+        </div>
+      </div>
+      <div class="media-rows">
+        <div class="media-row row-xzy">
+          <div class="media-brand brand-xzy">
+            <div class="media-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5L14.4 8.6L20.5 11L14.4 13.4L12 19.5L9.6 13.4L3.5 11L9.6 8.6L12 2.5Z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="12" cy="11" r="2.2" fill="white"/>
+          <circle cx="19" cy="4.5" r="1.3" fill="white" opacity="0.85"/>
+        </svg></div>
+            <div>
+              <div class="media-name">新智元</div>
+              <div class="media-sub">AI_era</div>
+            </div>
+            <span class="media-count">10 篇</span>
+          </div>
+          <div class="media-track-wrap">
+            <button class="scroll-arrow left hidden" type="button" aria-label="向左滑动">‹</button>
+            <div class="media-cards">
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-06 08:17</span>
+              </div>
+              <h3 class="wechat-title">突发！OpenAI、Anthropic紧急声明，内部AI或威胁全网安全，两家急锁模型</h3>
+              <p class="wechat-summary">OpenAI 与 Anthropic 罕见发布措辞一致的联合声明，披露两家在测试尚未发布的模型时各自独立发现现有互联网密码学底层存在「自始至终一直存在」的数学弱点；虽重申暂无紧迫公众风险且不影响 NIST 后量子标准，但双方均将自身后量子迁移死线大幅提前至 2027 年上半年，并收紧内部前沿模型权限管控。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.aiera.com.cn/asi-item.html?id=tg7f75c0" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://openai.com/index/joint-statement-post-quantum-cryptography/" target="_blank" rel="noopener noreferrer">OpenAI 联合声明 ↗</a>
+                <a class="resource-btn" href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener noreferrer">Anthropic 联合声明 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-06 08:14</span>
+              </div>
+              <h3 class="wechat-title">OpenAI总裁力挺，Dot主动做出数学新发现！</h3>
+              <p class="wechat-summary">编码理论研究者 Will Echols 此前设置的 OpenAI「始终在线」个人智能体 Dot 在未获新指令的情况下，自主监测最新文献并改进常重码界 A(32,12,15)，找到 633 个码字（比 Brouwer 表多 3 个）且逐一验算全部 200,028 对距离，获 OpenAI 总裁 Greg Brockman 转发力挺。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.aiera.com.cn/asi-item.html?id=tge353c7" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-06 08:09</span>
+              </div>
+              <h3 class="wechat-title">世界首个！中山大学开源，多智能体具身智能迈入「后训练时代」</h3>
+              <p class="wechat-summary">中山大学团队开源世界首个面向多智能体生成式流策略的在线强化学习后训练框架 TeamFlowRL，通过在完整去噪轨迹上构建共享团队优势优化策略，无需计算难以求取的动作似然即可让离线预训练流策略在真实交互中持续进化，并在多机械臂协同抓取堆叠中验证成功。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.aiera.com.cn/asi-item.html?id=tg471a8f" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://arxiv.org/abs/2611.32645" target="_blank" rel="noopener noreferrer">arXiv 论文 ↗</a>
+                <a class="resource-btn" href="https://github.com/teamflowrl/TeamFlowRL" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+                <a class="resource-btn" href="https://huggingface.co/teamflowrl/TeamFlowRL" target="_blank" rel="noopener noreferrer">Hugging Face 模型 ↗</a>
+                <a class="resource-btn" href="https://teamflowrl.github.io/" target="_blank" rel="noopener noreferrer">项目主页 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-05 18:16</span>
+              </div>
+              <h3 class="wechat-title">零英伟达、零CUDA！纯国产千亿「实干派黑马」来了</h3>
+              <p class="wechat-summary">中国电信天翼 AI 开源纯国产算力大模型 Xing4.1-Preview：总参数 2850 亿、单次激活 170 亿、原生支持百万上下文，全程基于 8192 张华为昇腾 910C 与 MindSpore 从零训练且可用率超 96%，并同步提供兼容 vLLM 与 SGLang 的 PyTorch 转换权重。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.aiera.com.cn/asi-item.html?id=tg0551e7" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://huggingface.co/XingChen-AGI/Xing4.1-Preview" target="_blank" rel="noopener noreferrer">Hugging Face 模型 ↗</a>
+                <a class="resource-btn" href="https://github.com/XingChen-AGI" target="_blank" rel="noopener noreferrer">GitHub 组织 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-05 18:11</span>
+              </div>
+              <h3 class="wechat-title">谷歌两周抢走Claude 14%调用！200刀月卡实测，旗舰直接反超</h3>
+              <p class="wechat-summary">多模型编程工作台 T3 Code 数据显示，Google Gemini 4 Neon 上线两周调用占比从 1% 飙升至 15%（峰值 19%），正好蚕食 Claude 从 75% 降至 61% 的 14% 份额；文章同时实测对比各家 200 美元高配月卡额度与容灾稳定性，建议常规循环与旗舰排障分层调度。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.aiera.com.cn/asi-item.html?id=tge4dfdb" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-05 18:07</span>
+              </div>
+              <h3 class="wechat-title">机器人说做完，不算数！NUS发布具身AI基准：如何、何时才算完？</h3>
+              <p class="wechat-summary">新加坡国立大学 xML Lab 发布包含 60 项仿真机器人任务的物理智能体基准 WorldLeague，揭示当前视觉语言模型「盲目自信」短板：8 个 VLM 在 480 个回合中 279 次主动宣布完成，却仅有 41 次通过真实物理验收，196 次交互得分为零。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.aiera.com.cn/asi-item.html?id=tgd2068c" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://arxiv.org/abs/2611.30989" target="_blank" rel="noopener noreferrer">arXiv 论文 ↗</a>
+                <a class="resource-btn" href="https://github.com/xyangzhou/WorldLeague" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+                <a class="resource-btn" href="https://huggingface.co/datasets/xyangzhou/WorldLeague" target="_blank" rel="noopener noreferrer">Hugging Face 数据集 ↗</a>
+                <a class="resource-btn" href="https://xyangzhou.github.io/WorldLeague/" target="_blank" rel="noopener noreferrer">项目主页 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-05 16:33</span>
+              </div>
+              <h3 class="wechat-title">刚刚，谷歌隐藏版Gemini 4 攻破菲奖级数论难题！261页论文通过Lean验证</h3>
+              <p class="wechat-summary">Google DeepMind 研究员与康考迪亚大学学者 Carlo Pagano 借助内部 Gemini 4 驱动的 Cogentic 与 Aletheia2 系统，发布两篇合计 261 页论文，证明虚二次域中 5-挠子群平均大小精确等于 2（攻克 1984 年提出的 Cohen–Lenstra 5-挠猜想）并给出 3-挠二阶矩上界，主定理全部通过 Lean 4 零自定义公理校验。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.aiera.com.cn/asi-item.html?id=tg61d579" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://github.com/google-deepmind/superhuman/tree/main/cohen_lenstra" target="_blank" rel="noopener noreferrer">GitHub 论文仓库 ↗</a>
+                <a class="resource-btn" href="https://arxiv.org/abs/2609.40324" target="_blank" rel="noopener noreferrer">Cogentic 论文 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-05 16:31</span>
+              </div>
+              <h3 class="wechat-title">王炸！OpenAI官宣攻克四维庞加莱猜想，难度比肩黎曼猜想</h3>
+              <p class="wechat-summary">OpenAI 在 GitHub 公开数学仓库一次性释放 6 篇论文（Family 381），由未发布内部推理模型从两条独立数学路径构造出无穷多个四维球面怪异光滑结构，宣称证伪「四维光滑庞加莱猜想」；核心定理的 Lean 形式化证明已通过 74 分钟编译与公理依赖检查，仍有待数学界同行评审。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.aiera.com.cn/asi-item.html?id=tg9cfba5" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://github.com/openai/math" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+                <a class="resource-btn" href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf" target="_blank" rel="noopener noreferrer">主论文 PDF ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-05 12:34</span>
+              </div>
+              <h3 class="wechat-title">英伟达护城河塌了？杭州大神8年手搓平替，CUDA在GitHub被「开源」了</h3>
+              <p class="wechat-summary">开发者 MisaZhu 历时 8 年提交近 8,000 次 commit、手搓约 60 万行 C 与汇编代码打造的开源微内核操作系统 EwokOS 在社区刷屏；其内置跨硬件兼容层 KUDA 直接在操作系统底层统一英伟达、高通与博通 GPU 计算栈，在部分边缘推理场景下速度反超官方 TensorRT Edge-LLM。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.aiera.com.cn/asi-item.html?id=tg22256f" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://github.com/MisaZhu/ewokos" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-05 12:32</span>
+              </div>
+              <h3 class="wechat-title">奇点前，人类会比狗幸运吗？</h3>
+              <p class="wechat-summary">围绕「狗在两万年前已遭遇超级智能」的网络热议，对比狗、马、猪、猫四种被驯化生态位与脑容量缩水规律，指出超级智能真正驯化人类的风险在于替人包办日常微小决策，呼吁人类守住自主判断权而非沦为被圈养的被动接受者。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.aiera.com.cn/asi-item.html?id=tg45c49b" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+
+                </div>
+              </div>
+            </article>
+            </div>
+            <button class="scroll-arrow right hidden" type="button" aria-label="向右滑动">›</button>
+          </div>
+        </div>
+
+        <div class="media-row row-qbit">
+          <div class="media-brand brand-qbit">
+            <div class="media-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <ellipse cx="12" cy="12" rx="9" ry="4.2" transform="rotate(-32 12 12)" stroke="white" stroke-width="1.7"/>
+          <ellipse cx="12" cy="12" rx="9" ry="4.2" transform="rotate(32 12 12)" stroke="white" stroke-width="1.7" opacity="0.88"/>
+          <circle cx="12" cy="12" r="2.6" fill="white"/>
+        </svg></div>
+            <div>
+              <div class="media-name">量子位</div>
+              <div class="media-sub">QbitAI</div>
+            </div>
+            <span class="media-count">10 篇</span>
+          </div>
+          <div class="media-track-wrap">
+            <button class="scroll-arrow left hidden" type="button" aria-label="向左滑动">‹</button>
+            <div class="media-cards">
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-05 17:22</span>
+              </div>
+              <h3 class="wechat-title">DeepSeek爆改成循环Transformer！4张GPU就能循环8轮</h3>
+              <p class="wechat-summary">UCSD、清华大学与南京大学联合团队将 Loop Transformer 的多轮循环计算嫁接到 DeepSeek V4.1-Flash 共享缓存架构（CED）中，18 层编码块循环 8 轮共用同一份历史缓存，使每 Token 全局 KV 占用降至传统方案的 1/36.8，在 4 张 GB200 上可并发承载 38 个 128K 请求且峰值吞吐提升至 3.6 倍。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.qbitai.com/2026/12/515552.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://www.alphaxiv.org/pdf/2611.13378" target="_blank" rel="noopener noreferrer">alphaXiv 论文 PDF ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-05 17:19</span>
+              </div>
+              <h3 class="wechat-title">Claude预训练loss曲线公开！烧掉的算力远低预期</h3>
+              <p class="wechat-summary">Anthropic 联合创始人 Jared Kaplan 公开 2022 年至今历代 Claude 及 3 款未发布内部模型的预训练 Loss 曲线，回应 OpenAI 提出的「预训练限速」倡议，透露今年多数 Claude 模型训练算力低于 1e26 FLOPs，指出仅卡预训练不仅无法限制强化学习跃迁，还可能推高安全风险。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.qbitai.com/2026/12/515539.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener noreferrer">Anthropic 研究报告 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-05 17:13</span>
+              </div>
+              <h3 class="wechat-title">上世纪国产Agent论文火了！满篇当今AI热词，武汉理工出品</h3>
+              <p class="wechat-summary">一篇收稿于 1999 年 11 月、发表于 2001 年《中国机械工程》的国产论文《基于多Agent技术的CAPP系统体系结构的研究》意外走红，文中已系统探讨 Agent 自主规划、示范学习、持久化记忆、任务拆解与多 Agent 协作体系结构，与当代大模型智能体核心课题高度吻合。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.qbitai.com/2026/12/515519.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-05 17:05</span>
+              </div>
+              <h3 class="wechat-title">刚刚，OpenAI宣称证伪四维光滑庞加莱猜想！</h3>
+              <p class="wechat-summary">OpenAI 在 GitHub 数学仓库公开 6 篇由内部未公开模型产出的论文（主论文长达 177 页，全套共 465 页），宣称通过两条数学路线构造出反例及无穷多个怪异光滑结构，证伪了低维拓扑学核心难题「四维光滑庞加莱猜想」，并附带 Lean 形式化证明等待学界审校。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.qbitai.com/2026/12/515507.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://github.com/openai/math" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+                <a class="resource-btn" href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf" target="_blank" rel="noopener noreferrer">主论文 PDF ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-05 15:43</span>
+              </div>
+              <h3 class="wechat-title">刚刚，奥数金牌正式进入15B模型时代！国产开源，手机就能跑</h3>
+              <p class="wechat-summary">面壁智能正式开源端侧稀疏 MoE 模型 MiniCPM5-15B-A2.5B（总参 15B、每 Token 仅激活 2.5B，支持 524K 上下文），在全程无干预条件下斩获 CMO 123/126 分与 IMO 32/42 分双金牌级表现，并在 IMO-ProofBench 取得 64.1 分，可在手机和 PC 本地流畅运行并原生兼容 Claude Code 等工具链。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.qbitai.com/2026/12/515458.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B" target="_blank" rel="noopener noreferrer">Hugging Face 模型 ↗</a>
+                <a class="resource-btn" href="https://github.com/OpenBMB/MiniCPM" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-05 13:18</span>
+              </div>
+              <h3 class="wechat-title">最新研究：失眠怕不是缺维D了</h3>
+              <p class="wechat-summary">约翰斯·霍普金斯大学布隆伯格公共卫生学院基于 460 名 40 岁以上受试者的血样与腕部运动监测研究发表于《The Journals of Gerontology: Series A》，显示体内维生素 D 水平最高组比最低组平均每晚多睡近 20 分钟，且夜醒后重新入睡速度更快。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.qbitai.com/2026/12/515422.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://www.sciencedaily.com/releases/2026/11/261129061054.htm" target="_blank" rel="noopener noreferrer">ScienceDaily 报道 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-05 13:16</span>
+              </div>
+              <h3 class="wechat-title">Claude之父：黄仁勋是个贪婪的人</h3>
+              <p class="wechat-summary">《华盛顿邮报》披露 Anthropic CEO Dario Amodei 曾在内部全员会「Dario Vision Quest」中评价黄仁勋「贪婪」，并梳理其此前在海湾资本融资、安全隔离办公及前沿 AI 商业化节奏上的争议立场与 Anthropic 上市前后的行业舆论交锋。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.qbitai.com/2026/12/515393.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://www.washingtonpost.com/technology/2026/11/22/inside-an-ai-prophets-secretive-plans-humanitys-future/" target="_blank" rel="noopener noreferrer">华盛顿邮报原文 ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-05 13:13</span>
+              </div>
+              <h3 class="wechat-title">给机器人算时薪、给skill建工厂，逐际动力又爆非共识了</h3>
+              <p class="wechat-summary">逐际动力创始人张巍在 LIMX DAY 上提出「机器人净值（RNV）」与「具身智能本质是制造业」等非共识判断，认为当前人形机器人硬件可迭代甚至像 Figure AI 一样退役「进火炉」，但通过视频与仿真数据沉淀下来的 Skill 技能资产才是实现规模化商业闭环的关键。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.qbitai.com/2026/12/515122.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-05 10:55</span>
+              </div>
+              <h3 class="wechat-title">克雷数学研究所：糟了，当初也妹说这100万难题大奖必须发给人啊</h3>
+              <p class="wechat-summary">针对黎曼猜想与纳维-斯托克斯方程近期接连出现 AI 突破并被列为「Active Problems」，克雷数学研究所所长 Martin Bridson 受访表示只要难题按「发表、满两年、学界公认」三项规则获确认就会发出 100 万美元奖金，但也坦言人类英雄式独自解题时代正在消逝。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.qbitai.com/2026/12/515109.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-05 10:22</span>
+              </div>
+              <h3 class="wechat-title">屋漏偏逢暴雨！英伟达CUDA在GitHub被开源了</h3>
+              <p class="wechat-summary">剖析个人开发者 MisaZhu 历时 8 年、提交近 8,000 次沉淀约 60 万行代码的开源微内核系统 EwokOS 及其 CUDA 兼容层 KUDA，通过从内核到底层驱动的全面重构打破端侧 GPU 生态绑定，实测边缘大模型推理吞吐最高反超 TensorRT Edge-LLM 近 50%。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.qbitai.com/2026/12/515097.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://github.com/MisaZhu/ewokos" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+                </div>
+              </div>
+            </article>
+            </div>
+            <button class="scroll-arrow right hidden" type="button" aria-label="向右滑动">›</button>
+          </div>
+        </div>
+
+        <div class="media-row row-jqzx">
+          <div class="media-brand brand-jqzx">
+            <div class="media-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 20.2C12 20.2 4.2 15.3 4.2 9.4C4.2 6.6 6.4 4.5 9 4.5C10.5 4.5 11.4 5.3 12 6.3C12.6 5.3 13.5 4.5 15 4.5C17.6 4.5 19.8 6.6 19.8 9.4C19.8 15.3 12 20.2 12 20.2Z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M7.5 11.2H10L11.2 8.8L12.8 13.4L14 11.2H16.5" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></div>
+            <div>
+              <div class="media-name">机器之心</div>
+              <div class="media-sub">Synced</div>
+            </div>
+            <span class="media-count">3 篇</span>
+          </div>
+          <div class="media-track-wrap">
+            <button class="scroll-arrow left hidden" type="button" aria-label="向左滑动">‹</button>
+            <div class="media-cards">
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-05 16:30</span>
+              </div>
+              <h3 class="wechat-title">刚刚，OpenAI连发6篇论文，庞加莱猜想最后一块拼图补齐了</h3>
+              <p class="wechat-summary">详解 OpenAI 公开仓库 `openai/math` 的最新更新 Family 381：一次性提交 2,669 个改动文件、净增超 45 万行文档与 Lean 形式化代码，集中发布 6 篇手稿宣称借助内部推理模型证伪「光滑四维庞加莱猜想」，补齐广义庞加莱猜想维度版图中最棘手的一环。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.163.com/dy/article/LDD8Q7DI0511AQHO.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://36kr.com/p/4099053133497600" target="_blank" rel="noopener noreferrer">36氪同步 ↗</a>
+                <a class="resource-btn" href="https://github.com/openai/math" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+                <a class="resource-btn" href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf" target="_blank" rel="noopener noreferrer">主论文 PDF ↗</a>
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-05 16:04</span>
+              </div>
+              <h3 class="wechat-title">P=BQP传言引爆全网，OpenAI科学家紧急辟谣</h3>
+              <p class="wechat-summary">针对「OpenAI 已证明 P=BQP 并破解椭圆曲线加密」的匿名传言引发全网与加密市场震动一事，OpenAI 科学家 Dan Roberts 公开辟谣确认「并没有得到这一成果」，多位计算复杂度学者亦指出该传言在理论与现实可信度上均站不住脚。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.163.com/dy/article/LDD7QJUJ0511AQHO.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+
+                </div>
+              </div>
+            </article>
+            <article class="wechat-card">
+              <div class="wechat-meta-top">
+                <span class="time-pill">🕒 12-05 15:56</span>
+              </div>
+              <h3 class="wechat-title">刚刚，Anthropic罕见公开损失曲线，曝光3代超强内部模型</h3>
+              <p class="wechat-summary">解读 Anthropic 首席科学官 Jared Kaplan 发布的预训练 Loss 曲线报告：图表末端首次曝光 2026 年 8 月、9 月和 11 月三款未公开内部模型（其中 11 月版综合能力大幅超越 Fable 5.2），同时揭示多数 Claude 模型训练算力低于 1e26 FLOPs，并警惕单一预训练限速引发的 RL 失控风险。</p>
+              <div class="card-footer">
+                <div class="link-group">
+                  <a class="link-btn" href="https://www.163.com/dy/article/LDD7CSBU0511AQHO.html" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+                <a class="resource-btn" href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener noreferrer">Anthropic 研究报告 ↗</a>
+                <a class="resource-btn" href="https://openai.com/index/perplexity-and-intelligence/" target="_blank" rel="noopener noreferrer">OpenAI 对照博客 ↗</a>
+                </div>
+              </div>
+            </article>
+            </div>
+            <button class="scroll-arrow right hidden" type="button" aria-label="向右滑动">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-bar">
+      <div class="section-title-wrap">
+        <span class="section-accent-bar" aria-hidden="true"></span>
+        <h2>前沿动态与 GitHub 热门</h2>
+      </div>
+      <nav class="filter-bar" data-group="main" aria-label="按分类筛选">
+        <button class="filter-btn active" data-filter="all">全部 (5)</button>
+        <button class="filter-btn" data-filter="行业动态">行业动态</button>
+        <button class="filter-btn" data-filter="技术突破">技术突破</button>
+        <button class="filter-btn" data-filter="开源模型">开源模型</button>
+        <button class="filter-btn" data-filter="GitHub 热门">GitHub 热门</button>
+      </nav>
+    </div>
+
+    <main class="cards-grid has-featured" id="main-grid">
+            <article class="card" data-category="行业动态">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="index-num">01</span>
+            <span class="tag tag-industry">行业动态</span>
+          </div>
+          <span class="source-label">OpenAI &amp; Anthropic</span>
+        </div>
+        <h3 class="card-title">OpenAI 与 Anthropic 罕见发表联合声明：未发布模型发现互联网密码学底层弱点，将后量子迁移提前至 2027 上半年</h3>
+        <div class="card-body">
+          <p class="section-text"><span class="inline-label">亮点：</span>当地时间 12 月 5 日，两大竞争实验室 OpenAI 与 Anthropic 在各自官网挂出措辞一致的联合声明，确认双方研究人员在测试尚未公开的前沿模型时，分别独立发现了保护互联网安全的传统密码学算法中「自始至终一直存在」的数学弱点。尽管两家强调相关发现暂不构成即时公众威胁且不影响 NIST 后量子密码（PQC）标准，也与此前公开的格密码论文无关，但双方均已加强最强内部模型访问管控，并决定将自身系统向抗量子加密迁移的时间表大幅提前至 2027 年上半年。</p>
+          <div class="value-box">
+            <p class="section-text"><span class="inline-label">价值：</span>这是前沿 AI 实验室首次在网络安全基础设施层面跨公司联合拉响警报，说明未公开推理模型的数学漏洞挖掘能力已触及真实世界的加密基座，全行业软件栈与云基础设施向 NIST 后量子密码标准迁移已从「远期合规」变成半年级的硬性工程死线。</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="link-domain">openai.com</span>
+          <a class="link-btn" href="https://openai.com/index/joint-statement-post-quantum-cryptography/" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="技术突破">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="index-num">02</span>
+            <span class="tag tag-research">技术突破</span>
+          </div>
+          <span class="source-label">OpenAI (openai / math)</span>
+        </div>
+        <h3 class="card-title">OpenAI 公开仓库更新 Family 381（6 篇论文 + Lean 证明），宣称从两条路径证伪「四维光滑庞加莱猜想」</h3>
+        <div class="card-body">
+          <p class="section-text"><span class="inline-label">亮点：</span>OpenAI 在开源数学研究仓库 openai/math 推送代号 Family 381 的重磅更新，一次性释放由未公开内部推理模型产出的 6 篇手稿（主论文达 177 页，全套共 465 页）及配套 Lean 形式化验证代码。与佩雷尔曼攻克三维情形、Freedman 解决四维拓扑版本不同，此次论文宣称同时借助 Khovanov 同调与非阿贝尔单极子两条路线构造反例，证明标准四维球面存在无穷多个「怪异光滑结构」，直接给出「我们证伪了四维光滑庞加莱猜想」的结论。主定理 Lean 证明已通过 74 分钟编译检查且无未完成占位符或额外公理。</p>
+          <div class="value-box">
+            <p class="section-text"><span class="inline-label">价值：</span>AI 数学推理正从做奥数竞赛题和复现已知证明，迈入面向人类未知前沿拓扑难题批量产出长篇手稿与可机检形式化证明的新阶段；伴随 Google DeepMind 同日以 Gemini 4 + Cogentic 攻克 Cohen–Lenstra 5-挠猜想，数学界的核心瓶颈正加速转向人工审校与理解消化。</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="link-domain">github.com</span>
+          <a class="link-btn" href="https://github.com/openai/math" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="开源模型">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="index-num">03</span>
+            <span class="tag tag-model">开源模型</span>
+          </div>
+          <span class="source-label">OpenBMB / 面壁智能</span>
+        </div>
+        <h3 class="card-title">面壁智能开源双奥数金牌级端侧大模型 MiniCPM5-15B-A2.5B：激活 2.5B 即可手机本地跑</h3>
+        <div class="card-body">
+          <p class="section-text"><span class="inline-label">亮点：</span>面壁智能（OpenBMB）正式开源专为手机和 PC 本地运行设计的稀疏 MoE 端侧基座模型 MiniCPM5-15B-A2.5B：总参数 15B、生成每个 Token 仅激活 2.5B 参数，却支持高达 524K 超长上下文并采用原生预取路由优化。在官方盖章的全国中学生数学奥林匹克竞赛（CMO）全程无干预测试中，模型拿下 123/126 分（仅次于唯一人类满分选手），并在 IMO 评测取得 32/42 分（高于 29 分金牌线），同时原生兼容 Claude Code、Codex 与 WorkBuddy 等智能体工具链。</p>
+          <div class="value-box">
+            <p class="section-text"><span class="inline-label">价值：</span>首次把双奥数金牌水准的复杂数学证明与代码推理能力压缩进消费级手机和普通电脑内存预算（实测高端手机约 3GB 内存即可流畅推理），让隐私敏感的本地文件分析、离线代码 Agent 与端侧复杂决策具备了真正高密度可用底座。</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="link-domain">huggingface.co</span>
+          <a class="link-btn" href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="GitHub 热门">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="index-num">04</span>
+            <span class="tag tag-github">GitHub 热门</span>
+          </div>
+          <span class="source-label">VoltAgent / awesome-design-md</span>
+        </div>
+        <h3 class="card-title">awesome-design-md 单日暴涨 1,600 Stars 领跑 GitHub Trending：用 134 份 DESIGN.md 让 Agent 一键还原品牌级前端 UI</h3>
+        <div class="card-body">
+          <p class="section-text"><span class="inline-label">亮点：</span>GitHub Trending 榜单中，VoltAgent/awesome-design-md 单日斩获 1,600 Stars（总星标突破 13.48 万）成为今日最热开发者生态仓库。该项目收录了从 134 个主流科技与开发者网站提炼出的标准化 DESIGN.md 纯文本设计规范文档，精细拆解色彩 Token、排版层级、间距韵律与组件模式；开发者只需将对应 DESIGN.md 拖入项目根目录，无需导出 Figma 或编写复杂 JSON Schema，任何 AI 编程助手（如 Claude Code、Cursor 或 Google Stitch）即可直接据此生成视觉风格高度一致的前端界面。</p>
+          <div class="value-box">
+            <p class="section-text"><span class="inline-label">价值：</span>切中「AGENTS.md 管怎么写代码、DESIGN.md 管界面长什么样」的 AI 工程化分工痛点，大幅消除大模型生成前端页面时常见的廉价渐变、排版割裂与设计语言漂移问题，成为 Agent 时代最轻量的设计系统交付标准。</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="link-domain">github.com</span>
+          <a class="link-btn" href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-category="GitHub 热门">
+        <div class="card-meta">
+          <div class="meta-left">
+            <span class="index-num">05</span>
+            <span class="tag tag-github">GitHub 热门</span>
+          </div>
+          <span class="source-label">Niko1221 / Strata</span>
+        </div>
+        <h3 class="card-title">Strata 单日新增 804 Stars 登榜 GitHub Trending：零账号一键装、通吃四家芯片的本地大模型引擎</h3>
+        <div class="card-body">
+          <p class="section-text"><span class="inline-label">亮点：</span>开源本地推理引擎 Niko1221/Strata（累计 51,993 Stars，单日新增 804 Stars）在 GitHub Trending 持续走高。该 MIT 协议项目主打「在自己电脑上零账号一键运行强 AI」，为 Windows、Linux 与 macOS 提供开箱即用安装包，并在底层原生兼容 Intel、AMD、NVIDIA 与 Apple 全系消费级硬件，支持本地对话、编程协作与图像处理，同时内置面向不同显存档位优化的模型包（如 Qwen4-35B-A3B Strata Compact 版仅需 11.49 GB 即可在 12 GiB 显卡稳定运行，最低 6 GiB 显卡或 16 GiB 内存 Mac 即可起步）。</p>
+          <div class="value-box">
+            <p class="section-text"><span class="inline-label">价值：</span>与同日刷屏的跨 GPU 微内核项目 EwokOS/KUDA 相呼应，Strata 极大降低了普通开发者和端侧用户跨越芯片品牌与环境配置门槛的成本，让本地私有化大模型推理和本地编程工具真正实现「装完即跑」。</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="link-domain">github.com</span>
+          <a class="link-btn" href="https://github.com/Niko1221/Strata" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      AI 早报 · 2026-12-05
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // 前沿动态分类筛选
+      const nav = document.querySelector('.filter-bar[data-group="main"]');
+      const grid = document.getElementById('main-grid');
+      if (nav && grid) {
+        const buttons = nav.querySelectorAll('.filter-btn');
+        const cards = grid.querySelectorAll('.card');
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            buttons.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.getAttribute('data-filter');
+            cards.forEach((card) => {
+              card.classList.toggle('hidden', !(filter === 'all' || card.getAttribute('data-category') === filter));
+            });
+            const visibleCount = grid.querySelectorAll('.card:not(.hidden)').length;
+            grid.classList.toggle('has-featured', filter === 'all' && visibleCount % 2 === 1);
+          });
+        });
+      }
+
+      // 公众号横向滑动栏左右箭头联动
+      document.querySelectorAll('.media-track-wrap').forEach((wrap) => {
+        const track = wrap.querySelector('.media-cards');
+        const leftBtn = wrap.querySelector('.scroll-arrow.left');
+        const rightBtn = wrap.querySelector('.scroll-arrow.right');
+        if (!track || !leftBtn || !rightBtn) return;
+
+        function updateArrows() {
+          const maxScroll = track.scrollWidth - track.clientWidth;
+          leftBtn.classList.toggle('hidden', track.scrollLeft <= 4);
+          rightBtn.classList.toggle('hidden', maxScroll <= 4 || track.scrollLeft >= maxScroll - 4);
+        }
+
+        leftBtn.addEventListener('click', () => track.scrollBy({ left: -360, behavior: 'smooth' }));
+        rightBtn.addEventListener('click', () => track.scrollBy({ left: 360, behavior: 'smooth' }));
+        track.addEventListener('scroll', updateArrows, { passive: true });
+        window.addEventListener('resize', updateArrows);
+        updateArrows();
+      });
+    })();
+  </script>
+</body>
+</html>
